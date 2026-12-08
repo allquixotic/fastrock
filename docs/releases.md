@@ -1,8 +1,10 @@
-# Fastrock 0.5.10
+# Fastrock 0.5.10 stable
 
 Fastrock embeds Goose 1.62.0 and uses Slint 1.19.1 for the native interface. The Windows x64 build uses Rust nightly-2026-12-08. All 61 direct registry crates resolve to their latest stable versions as of December 8. The Codex protocol and support crates use 0.170.0. Later releases through 0.174.0 require an older image decoder than Slint accepts. [Dependency versions and source revisions](benchmarks/0510-dependencies-2026-12-08.json)
 
-On Windows 11, 878 Rust tests and ten native acceptance cases passed, including closing to the tray, finishing a turn while hidden, restoring the original window and quitting from the tray. The guarded benchmark completed at 1,000 conversations, eight concurrent streams and 10,000 history messages. [Windows verification](benchmarks/0510-games-2026-12-08.json)
+On Windows 11, 878 Rust tests and all 44 native acceptance cases passed, including closing to the tray, finishing a turn while hidden, restoring the original window and quitting from the tray. The guarded benchmark completed at 1,000 conversations, eight concurrent streams and 10,000 history messages. [Windows verification](benchmarks/0510-games-2026-12-08.json)
+
+CI passed 878 Windows Rust tests, 44 native cases on the signed executable, and the migration, catalog and scroll checks. macOS compiled for compatibility. The downloaded Windows ZIP passed checksum and provenance verification. Windows validated the publisher and timestamp, and the downloaded executable passed all 12 text selection contrast checks. [Windows x64 release](https://github.com/allquixotic/fastrock/releases/tag/v0.5.10%2Bbuild.1) · [Signed release verification](benchmarks/0510-release-ci-2026-12-08.json)
 
 # Fastrock 0.5.9 stable
 

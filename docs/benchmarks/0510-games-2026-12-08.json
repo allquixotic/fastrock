@@ -159,74 +159,312 @@
     "result": "PASS",
     "cases": [
       {
+        "name": "rally",
+        "result": "PASS",
+        "error": null,
+        "seconds": 47.33,
+        "peak_tree_bytes": 161214464
+      },
+      {
         "name": "goose",
         "result": "PASS",
         "error": null,
-        "seconds": 5.02,
-        "peak_tree_bytes": 160165888
+        "seconds": 4.21,
+        "peak_tree_bytes": 159911936
+      },
+      {
+        "name": "vwork",
+        "result": "PASS",
+        "error": null,
+        "seconds": 31.28,
+        "peak_tree_bytes": 164593664
+      },
+      {
+        "name": "delegation",
+        "result": "PASS",
+        "error": null,
+        "seconds": 24.27,
+        "peak_tree_bytes": 164458496
+      },
+      {
+        "name": "schedules",
+        "result": "PASS",
+        "error": null,
+        "seconds": 64.77,
+        "peak_tree_bytes": 163524608
+      },
+      {
+        "name": "webhook",
+        "result": "PASS",
+        "error": null,
+        "seconds": 82.81,
+        "peak_tree_bytes": 162263040
+      },
+      {
+        "name": "provider-setup",
+        "result": "PASS",
+        "error": null,
+        "seconds": 16.05,
+        "peak_tree_bytes": 160624640
+      },
+      {
+        "name": "profiles",
+        "result": "PASS",
+        "error": null,
+        "seconds": 28.07,
+        "peak_tree_bytes": 162111488
+      },
+      {
+        "name": "foundry",
+        "result": "PASS",
+        "error": null,
+        "seconds": 6.02,
+        "peak_tree_bytes": 72040448
+      },
+      {
+        "name": "effort",
+        "result": "PASS",
+        "error": null,
+        "seconds": 18.05,
+        "peak_tree_bytes": 160288768
       },
       {
         "name": "model-options",
         "result": "PASS",
         "error": null,
-        "seconds": 13.25,
-        "peak_tree_bytes": 160382976
+        "seconds": 13.84,
+        "peak_tree_bytes": 160251904
       },
       {
         "name": "capabilities",
         "result": "PASS",
         "error": null,
-        "seconds": 34.29,
-        "peak_tree_bytes": 160886784
+        "seconds": 34.49,
+        "peak_tree_bytes": 161230848
+      },
+      {
+        "name": "recipes",
+        "result": "PASS",
+        "error": null,
+        "seconds": 39.51,
+        "peak_tree_bytes": 161202176
+      },
+      {
+        "name": "projects",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.44,
+        "peak_tree_bytes": 160063488
+      },
+      {
+        "name": "commands",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.63,
+        "peak_tree_bytes": 160391168
+      },
+      {
+        "name": "palette",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.64,
+        "peak_tree_bytes": 160452608
+      },
+      {
+        "name": "terminal",
+        "result": "PASS",
+        "error": null,
+        "seconds": 32.89,
+        "peak_tree_bytes": 161349632
+      },
+      {
+        "name": "checkpoints",
+        "result": "PASS",
+        "error": null,
+        "seconds": 31.69,
+        "peak_tree_bytes": 162480128
       },
       {
         "name": "compaction",
         "result": "PASS",
         "error": null,
-        "seconds": 10.23,
-        "peak_tree_bytes": 129937408
+        "seconds": 11.04,
+        "peak_tree_bytes": 162799616
+      },
+      {
+        "name": "sidebar",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.23,
+        "peak_tree_bytes": 160407552
+      },
+      {
+        "name": "organization",
+        "result": "PASS",
+        "error": null,
+        "seconds": 45.12,
+        "peak_tree_bytes": 162578432
+      },
+      {
+        "name": "sidebar-drag",
+        "result": "PASS",
+        "error": null,
+        "seconds": 33.09,
+        "peak_tree_bytes": 160894976
       },
       {
         "name": "sidebar-policy",
         "result": "PASS",
         "error": null,
-        "seconds": 21.66,
-        "peak_tree_bytes": 160600064
+        "seconds": 22.66,
+        "peak_tree_bytes": 160673792
+      },
+      {
+        "name": "titles",
+        "result": "PASS",
+        "error": null,
+        "seconds": 39.1,
+        "peak_tree_bytes": 161054720
+      },
+      {
+        "name": "queue",
+        "result": "PASS",
+        "error": null,
+        "seconds": 17.05,
+        "peak_tree_bytes": 160595968
+      },
+      {
+        "name": "mentions",
+        "result": "PASS",
+        "error": null,
+        "seconds": 21.26,
+        "peak_tree_bytes": 160718848
+      },
+      {
+        "name": "review",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.24,
+        "peak_tree_bytes": 161906688
+      },
+      {
+        "name": "shell",
+        "result": "PASS",
+        "error": null,
+        "seconds": 20.26,
+        "peak_tree_bytes": 161005568
+      },
+      {
+        "name": "console",
+        "result": "PASS",
+        "error": null,
+        "seconds": 5.42,
+        "peak_tree_bytes": 160817152
+      },
+      {
+        "name": "side",
+        "result": "PASS",
+        "error": null,
+        "seconds": 22.86,
+        "peak_tree_bytes": 162304000
+      },
+      {
+        "name": "window-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 33.49,
+        "peak_tree_bytes": 162627584
+      },
+      {
+        "name": "draft-history",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.63,
+        "peak_tree_bytes": 160829440
       },
       {
         "name": "relaunch",
         "result": "PASS",
         "error": null,
-        "seconds": 24.67,
-        "peak_tree_bytes": 160755712
+        "seconds": 25.27,
+        "peak_tree_bytes": 160989184
+      },
+      {
+        "name": "delete",
+        "result": "PASS",
+        "error": null,
+        "seconds": 43.31,
+        "peak_tree_bytes": 162164736
+      },
+      {
+        "name": "history",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.44,
+        "peak_tree_bytes": 163303424
+      },
+      {
+        "name": "history-startup",
+        "result": "PASS",
+        "error": null,
+        "seconds": 114.89,
+        "peak_tree_bytes": 163454976
       },
       {
         "name": "selection",
         "result": "PASS",
         "error": null,
-        "seconds": 36.09,
-        "peak_tree_bytes": 162267136
+        "seconds": 36.3,
+        "peak_tree_bytes": 161533952
       },
       {
         "name": "accessibility",
         "result": "PASS",
         "error": null,
-        "seconds": 23.86,
-        "peak_tree_bytes": 180588544
+        "seconds": 23.26,
+        "peak_tree_bytes": 178376704
       },
       {
         "name": "context",
         "result": "PASS",
         "error": null,
-        "seconds": 8.43,
-        "peak_tree_bytes": 160768000
+        "seconds": 8.63,
+        "peak_tree_bytes": 160788480
       },
       {
         "name": "summary",
         "result": "PASS",
         "error": null,
-        "seconds": 35.49,
-        "peak_tree_bytes": 164519936
+        "seconds": 35.3,
+        "peak_tree_bytes": 163934208
+      },
+      {
+        "name": "summary-priority",
+        "result": "PASS",
+        "error": null,
+        "seconds": 8.44,
+        "peak_tree_bytes": 159952896
+      },
+      {
+        "name": "memory",
+        "result": "PASS",
+        "error": null,
+        "seconds": 40.71,
+        "peak_tree_bytes": 162254848
+      },
+      {
+        "name": "queue-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.26,
+        "peak_tree_bytes": 162615296
+      },
+      {
+        "name": "process-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 19.06,
+        "peak_tree_bytes": 162762752
       }
     ]
   },

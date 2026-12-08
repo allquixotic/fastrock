@@ -1,0 +1,611 @@
+{
+  "result": "PASS",
+  "version": "0.5.10",
+  "goose_version": "1.62.0",
+  "goose_commit": "12226d47d49606fae384e3e212c68f08ef862454",
+  "vwork_version": "0.4.2",
+  "verified_at": "2026-12-08T19:40:40.763746+00:00",
+  "source_commit": "762b550bdeb4b6ddb54e91c6535f94072aecadf1",
+  "release": {
+    "url": "https://github.com/allquixotic/fastrock/releases/tag/v0.5.10%2Bbuild.1",
+    "tag": "v0.5.10+build.1",
+    "published_at": "2026-12-08T19:38:34Z",
+    "latest": true,
+    "assets": [
+      {
+        "name": "fastrock-0.5.10-windows-x64.zip",
+        "size": 142484578,
+        "digest": "sha256:abf0285f02f9ae9e6e70e385299f00af98a02fe596dd838281742b2136ae64d4"
+      },
+      {
+        "name": "fastrock-0.5.10-windows-x64.zip.sha256",
+        "size": 99,
+        "digest": "sha256:e67ac587e577079db9e5af9cf41615b0248968ea695a960e545cc4cbd25b36c5"
+      },
+      {
+        "name": "windows-attestation.sigstore.json",
+        "size": 10932,
+        "digest": "sha256:062bdb07060d5ae35bdcb82e8deba6d9e458fbd0ec7c3b127a143de8b5a00baf"
+      }
+    ]
+  },
+  "ci": {
+    "rustc": "rustc 1.102.0-nightly (0d885462f 2026-12-07)",
+    "url": "https://github.com/allquixotic/fastrock/actions/runs/48131311218",
+    "run_id": 48131311218,
+    "conclusion": "success",
+    "jobs": [
+      {
+        "name": "build",
+        "conclusion": "success",
+        "startedAt": "2026-12-08T18:32:05Z",
+        "completedAt": "2026-12-08T19:13:12Z"
+      },
+      {
+        "name": "windows",
+        "conclusion": "success",
+        "startedAt": "2026-12-08T19:13:18Z",
+        "completedAt": "2026-12-08T19:38:47Z"
+      },
+      {
+        "name": "macos",
+        "conclusion": "skipped",
+        "startedAt": "2026-12-08T19:38:48Z",
+        "completedAt": "2026-12-08T19:38:48Z"
+      }
+    ],
+    "rust_tests": 878,
+    "native_cases": 44,
+    "native_results": [
+      {
+        "name": "rally",
+        "result": "PASS",
+        "error": null,
+        "seconds": 47.91,
+        "peak_tree_bytes": 157822976
+      },
+      {
+        "name": "goose",
+        "result": "PASS",
+        "error": null,
+        "seconds": 3.81,
+        "peak_tree_bytes": 156307456
+      },
+      {
+        "name": "vwork",
+        "result": "PASS",
+        "error": null,
+        "seconds": 30.67,
+        "peak_tree_bytes": 161357824
+      },
+      {
+        "name": "delegation",
+        "result": "PASS",
+        "error": null,
+        "seconds": 23.05,
+        "peak_tree_bytes": 162557952
+      },
+      {
+        "name": "schedules",
+        "result": "PASS",
+        "error": null,
+        "seconds": 63.55,
+        "peak_tree_bytes": 159993856
+      },
+      {
+        "name": "webhook",
+        "result": "PASS",
+        "error": null,
+        "seconds": 81.97,
+        "peak_tree_bytes": 158425088
+      },
+      {
+        "name": "provider-setup",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.84,
+        "peak_tree_bytes": 156979200
+      },
+      {
+        "name": "profiles",
+        "result": "PASS",
+        "error": null,
+        "seconds": 26.66,
+        "peak_tree_bytes": 157790208
+      },
+      {
+        "name": "foundry",
+        "result": "PASS",
+        "error": null,
+        "seconds": 5.83,
+        "peak_tree_bytes": 62562304
+      },
+      {
+        "name": "effort",
+        "result": "PASS",
+        "error": null,
+        "seconds": 17.44,
+        "peak_tree_bytes": 156688384
+      },
+      {
+        "name": "model-options",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.23,
+        "peak_tree_bytes": 156917760
+      },
+      {
+        "name": "capabilities",
+        "result": "PASS",
+        "error": null,
+        "seconds": 34.06,
+        "peak_tree_bytes": 157192192
+      },
+      {
+        "name": "recipes",
+        "result": "PASS",
+        "error": null,
+        "seconds": 38.3,
+        "peak_tree_bytes": 158056448
+      },
+      {
+        "name": "projects",
+        "result": "PASS",
+        "error": null,
+        "seconds": 10.22,
+        "peak_tree_bytes": 156491776
+      },
+      {
+        "name": "commands",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.42,
+        "peak_tree_bytes": 156745728
+      },
+      {
+        "name": "palette",
+        "result": "PASS",
+        "error": null,
+        "seconds": 12.84,
+        "peak_tree_bytes": 156692480
+      },
+      {
+        "name": "terminal",
+        "result": "PASS",
+        "error": null,
+        "seconds": 32.27,
+        "peak_tree_bytes": 157024256
+      },
+      {
+        "name": "checkpoints",
+        "result": "PASS",
+        "error": null,
+        "seconds": 30.66,
+        "peak_tree_bytes": 159363072
+      },
+      {
+        "name": "compaction",
+        "result": "PASS",
+        "error": null,
+        "seconds": 10.64,
+        "peak_tree_bytes": 158515200
+      },
+      {
+        "name": "sidebar",
+        "result": "PASS",
+        "error": null,
+        "seconds": 12.62,
+        "peak_tree_bytes": 156532736
+      },
+      {
+        "name": "organization",
+        "result": "PASS",
+        "error": null,
+        "seconds": 44.09,
+        "peak_tree_bytes": 158294016
+      },
+      {
+        "name": "sidebar-drag",
+        "result": "PASS",
+        "error": null,
+        "seconds": 32.67,
+        "peak_tree_bytes": 156987392
+      },
+      {
+        "name": "sidebar-policy",
+        "result": "PASS",
+        "error": null,
+        "seconds": 21.44,
+        "peak_tree_bytes": 156737536
+      },
+      {
+        "name": "titles",
+        "result": "PASS",
+        "error": null,
+        "seconds": 38.28,
+        "peak_tree_bytes": 157356032
+      },
+      {
+        "name": "queue",
+        "result": "PASS",
+        "error": null,
+        "seconds": 16.66,
+        "peak_tree_bytes": 156893184
+      },
+      {
+        "name": "mentions",
+        "result": "PASS",
+        "error": null,
+        "seconds": 19.83,
+        "peak_tree_bytes": 156655616
+      },
+      {
+        "name": "review",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.05,
+        "peak_tree_bytes": 158109696
+      },
+      {
+        "name": "shell",
+        "result": "PASS",
+        "error": null,
+        "seconds": 19.64,
+        "peak_tree_bytes": 157528064
+      },
+      {
+        "name": "console",
+        "result": "PASS",
+        "error": null,
+        "seconds": 5.22,
+        "peak_tree_bytes": 156753920
+      },
+      {
+        "name": "side",
+        "result": "PASS",
+        "error": null,
+        "seconds": 22.45,
+        "peak_tree_bytes": 158334976
+      },
+      {
+        "name": "window-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 32.89,
+        "peak_tree_bytes": 159285248
+      },
+      {
+        "name": "draft-history",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.23,
+        "peak_tree_bytes": 156815360
+      },
+      {
+        "name": "relaunch",
+        "result": "PASS",
+        "error": null,
+        "seconds": 24.66,
+        "peak_tree_bytes": 157024256
+      },
+      {
+        "name": "delete",
+        "result": "PASS",
+        "error": null,
+        "seconds": 42.7,
+        "peak_tree_bytes": 159498240
+      },
+      {
+        "name": "history",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.64,
+        "peak_tree_bytes": 159363072
+      },
+      {
+        "name": "history-startup",
+        "result": "PASS",
+        "error": null,
+        "seconds": 114.23,
+        "peak_tree_bytes": 159453184
+      },
+      {
+        "name": "selection",
+        "result": "PASS",
+        "error": null,
+        "seconds": 40.3,
+        "peak_tree_bytes": 159559680
+      },
+      {
+        "name": "accessibility",
+        "result": "PASS",
+        "error": null,
+        "seconds": 23.88,
+        "peak_tree_bytes": 169754624
+      },
+      {
+        "name": "context",
+        "result": "PASS",
+        "error": null,
+        "seconds": 8.23,
+        "peak_tree_bytes": 157184000
+      },
+      {
+        "name": "summary",
+        "result": "PASS",
+        "error": null,
+        "seconds": 35.28,
+        "peak_tree_bytes": 160620544
+      },
+      {
+        "name": "summary-priority",
+        "result": "PASS",
+        "error": null,
+        "seconds": 8.22,
+        "peak_tree_bytes": 156880896
+      },
+      {
+        "name": "memory",
+        "result": "PASS",
+        "error": null,
+        "seconds": 40.09,
+        "peak_tree_bytes": 158175232
+      },
+      {
+        "name": "queue-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.03,
+        "peak_tree_bytes": 158642176
+      },
+      {
+        "name": "process-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 18.05,
+        "peak_tree_bytes": 158818304
+      }
+    ],
+    "selection": {
+      "result": "PASS",
+      "binary_sha256": "25f36b4b7553dde593b4e4f30a7763c784787899e61b5ccdf8fa7c51ce775411",
+      "backend": "embedded-goose",
+      "peak_process_bytes": 161996800,
+      "scale": 1,
+      "clipboard_cases": [
+        "rich-gutter",
+        "rich-reverse",
+        "rich-keyboard",
+        "rich-menu",
+        "rich-unicode",
+        "link-drag",
+        "user-gutter",
+        "user-glyph",
+        "user-keyboard",
+        "user-menu",
+        "code-gutter",
+        "code-second-line",
+        "code-glyph",
+        "tool-arguments",
+        "tool-result",
+        "tool-menu",
+        "tool-cross-chunk"
+      ],
+      "native_menus": [
+        [
+          "Copy",
+          "Select All",
+          "Copy Message as Markdown",
+          "Copy Paragraph",
+          "View Message as Text",
+          "",
+          "Quote in Reply",
+          "Send to Tab\u2026"
+        ],
+        [
+          "Copy",
+          "Select All",
+          "",
+          "Copy Message",
+          "View Message as Text",
+          "Quote in Reply",
+          "Send to Tab\u2026"
+        ],
+        [
+          "Copy",
+          "Select All",
+          "Copy All",
+          "View as Text"
+        ]
+      ],
+      "complete_tool_copy": true,
+      "cross_virtual_row_selection": true,
+      "selection_contrast_pixels": {
+        "dark-composer.png": {
+          "fill": 1903,
+          "light_glyphs": 53
+        },
+        "light-rich-transcript.png": {
+          "fill": 1759,
+          "light_glyphs": 189
+        },
+        "light-text-edit.png": {
+          "fill": 1935,
+          "light_glyphs": 66
+        },
+        "light-file-viewer.png": {
+          "fill": 2379,
+          "light_glyphs": 98
+        },
+        "dark-line-edit.png": {
+          "fill": 1202,
+          "light_glyphs": 38
+        },
+        "dark-plain-transcript.png": {
+          "fill": 1808,
+          "light_glyphs": 52
+        },
+        "light-plain-transcript.png": {
+          "fill": 1808,
+          "light_glyphs": 48
+        },
+        "dark-file-viewer.png": {
+          "fill": 2379,
+          "light_glyphs": 112
+        },
+        "light-composer.png": {
+          "fill": 1903,
+          "light_glyphs": 53
+        },
+        "light-line-edit.png": {
+          "fill": 1202,
+          "light_glyphs": 38
+        },
+        "dark-rich-transcript.png": {
+          "fill": 1759,
+          "light_glyphs": 204
+        },
+        "dark-text-edit.png": {
+          "fill": 1935,
+          "light_glyphs": 66
+        }
+      }
+    }
+  },
+  "signature": {
+    "certificate_sha1": "8AE147BE4D33E9D1B617ABB262EF22CE7908EF96",
+    "timestamp_publisher": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+    "publisher": "CN=Sean McNamara, O=Sean McNamara, L=Pasadena, S=MD, C=US",
+    "source_commit": "762b550bdeb4b6ddb54e91c6535f94072aecadf1",
+    "workflow_run": "48131311218",
+    "binary_sha256": "25f36b4b7553dde593b4e4f30a7763c784787899e61b5ccdf8fa7c51ce775411",
+    "status": "Valid"
+  },
+  "download": {
+    "authenticode_on_games": {
+      "sha256": "25f36b4b7553dde593b4e4f30a7763c784787899e61b5ccdf8fa7c51ce775411",
+      "publisher": "CN=Sean McNamara, O=Sean McNamara, L=Pasadena, S=MD, C=US",
+      "signer_thumbprint": "8AE147BE4D33E9D1B617ABB262EF22CE7908EF96",
+      "timestamp_publisher": "CN=Microsoft Public RSA Time Stamping Authority, OU=nShield TSS ESN:A500-05E0-D947, OU=Microsoft America Operations, O=Microsoft Corporation, L=Redmond, S=Washington, C=US",
+      "status": "Valid"
+    },
+    "native_selection_on_games": {
+      "result": "PASS",
+      "binary_sha256": "25f36b4b7553dde593b4e4f30a7763c784787899e61b5ccdf8fa7c51ce775411",
+      "backend": "embedded-goose",
+      "peak_process_bytes": 163135488,
+      "scale": 1,
+      "clipboard_cases": [
+        "rich-gutter",
+        "rich-reverse",
+        "rich-keyboard",
+        "rich-menu",
+        "rich-unicode",
+        "link-drag",
+        "user-gutter",
+        "user-glyph",
+        "user-keyboard",
+        "user-menu",
+        "code-gutter",
+        "code-second-line",
+        "code-glyph",
+        "tool-arguments",
+        "tool-result",
+        "tool-menu",
+        "tool-cross-chunk"
+      ],
+      "native_menus": [
+        [
+          "Copy",
+          "Select All",
+          "Copy Message as Markdown",
+          "Copy Paragraph",
+          "View Message as Text",
+          "",
+          "Quote in Reply",
+          "Send to Tab\u2026"
+        ],
+        [
+          "Copy",
+          "Select All",
+          "",
+          "Copy Message",
+          "View Message as Text",
+          "Quote in Reply",
+          "Send to Tab\u2026"
+        ],
+        [
+          "Copy",
+          "Select All",
+          "Copy All",
+          "View as Text"
+        ]
+      ],
+      "complete_tool_copy": true,
+      "cross_virtual_row_selection": true,
+      "selection_contrast_pixels": {
+        "dark-composer.png": {
+          "fill": 1903,
+          "light_glyphs": 53
+        },
+        "light-rich-transcript.png": {
+          "fill": 1759,
+          "light_glyphs": 189
+        },
+        "light-text-edit.png": {
+          "fill": 1935,
+          "light_glyphs": 66
+        },
+        "light-file-viewer.png": {
+          "fill": 2379,
+          "light_glyphs": 98
+        },
+        "dark-line-edit.png": {
+          "fill": 1202,
+          "light_glyphs": 38
+        },
+        "dark-plain-transcript.png": {
+          "fill": 1808,
+          "light_glyphs": 52
+        },
+        "light-plain-transcript.png": {
+          "fill": 1808,
+          "light_glyphs": 48
+        },
+        "dark-file-viewer.png": {
+          "fill": 2379,
+          "light_glyphs": 112
+        },
+        "light-composer.png": {
+          "fill": 1903,
+          "light_glyphs": 53
+        },
+        "light-line-edit.png": {
+          "fill": 1202,
+          "light_glyphs": 38
+        },
+        "dark-rich-transcript.png": {
+          "fill": 1759,
+          "light_glyphs": 204
+        },
+        "dark-text-edit.png": {
+          "fill": 1935,
+          "light_glyphs": 66
+        }
+      }
+    },
+    "zip_sha256": "abf0285f02f9ae9e6e70e385299f00af98a02fe596dd838281742b2136ae64d4",
+    "binary_sha256": "25f36b4b7553dde593b4e4f30a7763c784787899e61b5ccdf8fa7c51ce775411",
+    "checksums_and_build_metadata": "PASS",
+    "signing_and_native_evidence_match": "PASS"
+  },
+  "attestation": {
+    "online": "PASS",
+    "bundled": "PASS",
+    "source_ref": "refs/tags/v0.5.10+build.1",
+    "source_digest": "762b550bdeb4b6ddb54e91c6535f94072aecadf1",
+    "signer_workflow": "allquixotic/fastrock/.github/workflows/release.yml"
+  },
+  "games_receipt": "docs/benchmarks/0510-games-2026-12-08.json",
+  "cloud_inference": "Local fixtures only"
+}
