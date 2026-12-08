@@ -26,7 +26,7 @@ use euclid::num::Zero;
 use i_slint_common::sharedfontique;
 use skrifa::MetadataProvider as _;
 use std::cell::RefCell;
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 use std::sync::Arc;
 
 #[derive(derive_more::Deref, derive_more::DerefMut)]
@@ -37,22 +37,96 @@ pub struct FontContext {
     /// `(ptr, len)` of each `&'static [u8]` already handed to fontique, so repeat
     /// `register_static_font` calls for the same embedded font are skipped.
     registered_static_fonts: HashSet<(usize, usize)>,
+    /// See [`Self::query_font`].
+    resolved_fonts: HashMap<FontQueryKey, Option<ResolvedFont>>,
+}
+
+/// The fields of a [`FontRequest`] that [`FontRequest::query_fontique`] matches on.
+#[derive(PartialEq, Eq, Hash)]
+struct FontQueryKey {
+    family: Option<crate::SharedString>,
+    weight: Option<i32>,
+    italic: bool,
+}
+
+/// What [`FontContext::query_font`] memoizes per font request.
+pub struct ResolvedFont {
+    pub font: fontique::QueryFont,
+    /// `(ascent - descent + leading) / units_per_em`, or `None` without a valid `units_per_em`.
+    pub natural_line_height_ratio: Option<f32>,
+}
+
+impl ResolvedFont {
+    fn new(font: fontique::QueryFont) -> Self {
+        let natural_line_height_ratio =
+            skrifa::FontRef::from_index(font.blob.data(), font.index).ok().and_then(|face| {
+                let location = face.axes().location(font.synthesis.variation_settings());
+                let metrics = face.metrics(skrifa::instance::Size::unscaled(), &location);
+                let units_per_em = metrics.units_per_em as f32;
+                (units_per_em > 0.0)
+                    .then(|| (metrics.ascent - metrics.descent + metrics.leading) / units_per_em)
+            });
+        Self { font, natural_line_height_ratio }
+    }
 }
 
 impl FontContext {
     pub fn new(inner: parley::FontContext) -> Self {
-        Self { inner, registered_static_fonts: HashSet::default() }
+        Self {
+            inner,
+            registered_static_fonts: HashSet::default(),
+            resolved_fonts: HashMap::default(),
+        }
+    }
+
+    /// The font [`FontRequest::query_fontique`] resolves `request` to, memoized until
+    /// [`Self::begin_frame`].
+    ///
+    /// A layout pass resolves the same few requests once per text item, and each fontique
+    /// query rebuilds its candidate list from the family names.
+    pub fn query_font(&mut self, request: &FontRequest) -> Option<&ResolvedFont> {
+        let key = FontQueryKey {
+            family: request.family.clone(),
+            weight: request.weight,
+            italic: request.italic,
+        };
+        let inner = &mut self.inner;
+        self.resolved_fonts
+            .entry(key)
+            .or_insert_with(|| {
+                request
+                    .query_fontique(&mut inner.collection, &mut inner.source_cache)
+                    .map(ResolvedFont::new)
+            })
+            .as_ref()
+    }
+
+    /// Forgets the memoized fonts, so that fonts registered through a clone of the shared
+    /// collection, which the collection doesn't report, are seen from the next frame on.
+    pub fn begin_frame(&mut self) {
+        self.resolved_fonts.clear();
+    }
+
+    pub fn register_fonts(
+        &mut self,
+        data: fontique::Blob<u8>,
+    ) -> Vec<(fontique::FamilyId, Vec<fontique::FontInfo>)> {
+        self.resolved_fonts.clear();
+        self.inner.collection.register_fonts(data, None)
     }
 
     pub fn register_static_font(&mut self, data: &'static [u8]) {
         let key = (data.as_ptr() as usize, data.len());
         if self.registered_static_fonts.insert(key) {
-            self.inner.collection.register_fonts(fontique::Blob::new(Arc::new(data)), None);
+            self.register_fonts(fontique::Blob::new(Arc::new(data)));
         }
     }
 
+    /// Forgets everything registered with and resolved from the previous `collection`.
+    /// Call after replacing it.
     pub fn clear_registered_static_fonts(&mut self) {
         self.registered_static_fonts.clear();
+        self.resolved_fonts.clear();
     }
 }
 
@@ -88,10 +162,12 @@ use shaping::{
 /// back: `f` only borrows the [`Layout`], so no caller can lose the shaped paragraphs and cost the
 /// next use of the entry a reshape.
 ///
-/// The font context is borrowed from `window`'s Slint context for shaping and layout only, and
-/// released before `f` runs -- glyph drawing inside `f` re-enters it, and property bindings
-/// evaluated under `f` must not find it borrowed. The wrap mode and scale factor the cache entry
-/// is keyed on come from `layout_builder`, so shaping and layout cannot disagree about either.
+/// The font context is borrowed from `window`'s Slint context for shaping and layout only,
+/// and released before `f` runs, as glyph drawing inside `f` re-enters it.
+/// `f` runs with the cache entry checked out, which keeps the whole [`TextLayoutCache`] borrowed.
+/// So `f` must not read properties: a binding that measures text would panic.
+/// The wrap mode, line-height factor and scale factor the cache entry is keyed on come from
+/// `layout_builder`, so shaping and layout cannot disagree about them.
 ///
 /// Returns `None` only when `window` has no Slint context yet.
 fn with_text_layout<R>(
@@ -104,19 +180,29 @@ fn with_text_layout<R>(
     f: impl FnOnce(&Layout) -> R,
 ) -> Option<R> {
     let ctx = crate::window::WindowInner::from_pub(window).try_context()?;
-    let mut font_ctx = ctx.font_context().borrow_mut();
+    let font_context = ctx.font_context();
 
     let text_wrap = layout_builder.text_wrap;
     let scale_factor = layout_builder.scale_factor;
-    let mut guard =
-        cached_paragraphs(cache, item_rc, text_wrap, window, &mut font_ctx, &|font_context| {
-            shape_paragraphs(text, item_rc, text_wrap, scale_factor, font_context)
-        });
+    let mut guard = cached_paragraphs(
+        cache,
+        item_rc,
+        text_wrap,
+        layout_builder.line_height_factor,
+        text.measures_width_only(),
+        window,
+        &|| shape_paragraphs(text, item_rc, text_wrap, scale_factor, font_context),
+    );
 
     let line_breaking = guard.take_line_breaking();
-    let layout =
-        layout(layout_builder, &mut font_ctx, guard.take(), scale_factor, options, line_breaking);
-    drop(font_ctx);
+    let layout = layout(
+        layout_builder,
+        &mut font_context.borrow_mut(),
+        guard.take(),
+        scale_factor,
+        options,
+        line_breaking,
+    );
 
     if layout.broke_lines {
         #[cfg(feature = "testing")]
@@ -170,28 +256,19 @@ pub fn draw_text(
         None
     };
 
-    let layout_builder = shaping_builder(text, item_rc, text.wrap(), scale_factor);
-
     let window_adapter = item_renderer.window().window_adapter();
 
-    let (horizontal_align, vertical_align) = text.alignment();
     let text_overflow = text.overflow();
     let text_color = text.color().color();
+    let text_selection = text.selection();
 
-    let _ = with_text_layout(
-        cache,
-        item_rc,
+    let _ = with_render_text_layout(
+        scale_factor,
         text,
-        &layout_builder,
-        LayoutOptions {
-            horizontal_align,
-            vertical_align,
-            max_height: Some(max_height),
-            max_width: Some(max_width),
-            max_lines: text.line_limit(),
-            text_overflow,
-        },
+        item_rc,
+        size,
         window_adapter.window(),
+        cache,
         |layout| {
             // When `overflow: elide` can't even fit the first line, the line is still drawn
             // (rather than dropped, which would render nothing) but its vertical overflow needs
@@ -213,28 +290,27 @@ pub fn draw_text(
             };
 
             if render {
-                let range = text.selection_range();
-                let spans = if range.is_empty() { SelectionSpans::default() }
-                    else { layout.selection_geometry(range, &draw::visible_band(item_renderer)) };
-                let selection = if spans.is_empty() {
-                    if let Some(offset) = text.selection_caret() {
-                        let rect = layout.cursor_rect_for_byte_offset(
-                            offset,
-                            crate::items::TextCursorAffinity::NextCharacter,
-                            PhysicalLength::new(1.0),
-                        );
-                        item_renderer.fill_rectangle_with_color(rect, text.selection_colors().1);
-                    }
-                    None
-                } else {
+                let mut selection_spans = SelectionSpans::default();
+                let selection = text_selection.and_then(|selection| {
                     let (background, foreground) = item_renderer.window().text_selection_colors(true)
-                        .unwrap_or_else(|| text.selection_colors());
-                    for rect in spans.backgrounds() {
-                        item_renderer.fill_rectangle_with_color(rect, background);
-                    }
-                    item_renderer.platform_brush_for_color(&foreground)
-                        .map(|foreground| SelectionRendering { spans: &spans, foreground })
-                };
+                        .unwrap_or((selection.background, selection.foreground));
+                    draw_selection_background(
+                        item_renderer,
+                        layout,
+                        selection.range,
+                        background,
+                        foreground,
+                        &mut selection_spans,
+                    )
+                });
+                if selection.is_none() && let Some((offset, color)) = text.selection_caret() {
+                    let rect = layout.cursor_rect_for_byte_offset(
+                        offset,
+                        crate::items::TextCursorAffinity::NextCharacter,
+                        PhysicalLength::new(1.0),
+                    );
+                    item_renderer.fill_rectangle_with_color(rect, color);
+                }
                 layout.draw(
                     item_renderer,
                     platform_fill_brush,
@@ -251,7 +327,7 @@ pub fn draw_text(
     );
 }
 
-/// Byte cursor and cursor rectangle for rich text, using its rendered layout.
+/// Locate the rich-text cursor in the layout used for rendering.
 #[cfg(feature = "std")]
 pub fn rich_text_cursor(
     scale: ScaleFactor,
@@ -261,17 +337,41 @@ pub fn rich_text_cursor(
     offset: Option<usize>,
     window: &crate::api::Window,
 ) -> (usize, LogicalRect) {
-    let builder = shaping_builder(text, Some(item), text.wrap(), scale);
-    let (horizontal_align, vertical_align) = text.alignment();
-    let size = text.target_size();
-    with_text_layout(None, Some(item), text, &builder, LayoutOptions {
-        horizontal_align, vertical_align, max_height: Some(size.height_length()),
-        max_width: Some(size.width_length()), max_lines: text.line_limit(), text_overflow: text.overflow(),
-    }, window, |layout| {
+    with_render_text_layout(scale, text, Some(item), text.target_size(), window, None, |layout| {
         let cursor = offset.unwrap_or_else(|| layout.byte_offset_from_point(point * scale).0);
         let rect = layout.cursor_rect_for_byte_offset(cursor, crate::items::TextCursorAffinity::NextCharacter, PhysicalLength::new(1.0));
         (cursor, rect / scale)
     }).unwrap_or_default()
+}
+
+/// Lays a `Text` or `StyledText` item out as it is drawn, `size` being the item's.
+fn with_render_text_layout<R>(
+    scale_factor: ScaleFactor,
+    text: Pin<&dyn crate::item_rendering::RenderText>,
+    item_rc: Option<&crate::item_tree::ItemRc>,
+    size: LogicalSize,
+    window: &crate::api::Window,
+    cache: Option<&TextLayoutCache>,
+    f: impl FnOnce(&Layout) -> R,
+) -> Option<R> {
+    let layout_builder = shaping_builder(text, item_rc, text.wrap(), scale_factor);
+    let (horizontal_align, vertical_align) = text.alignment();
+    with_text_layout(
+        cache,
+        item_rc,
+        text,
+        &layout_builder,
+        LayoutOptions {
+            horizontal_align,
+            vertical_align,
+            max_height: Some(size.height_length()),
+            max_width: Some(size.width_length()),
+            max_lines: text.line_limit(),
+            text_overflow: text.overflow(),
+        },
+        window,
+        f,
+    )
 }
 
 #[cfg(feature = "std")]
@@ -284,32 +384,68 @@ pub fn link_under_cursor(
     window: &crate::api::Window,
     cache: Option<&TextLayoutCache>,
 ) -> Option<std::string::String> {
-    let layout_builder = shaping_builder(text, Some(item_rc), text.wrap(), scale_factor);
-
-    let (horizontal_align, vertical_align) = text.alignment();
-
-    with_text_layout(
-        cache,
-        Some(item_rc),
-        text,
-        &layout_builder,
-        LayoutOptions {
-            horizontal_align,
-            vertical_align,
-            max_height: Some(size.height_length()),
-            max_width: Some(size.width_length()),
-            max_lines: text.line_limit(),
-            text_overflow: text.overflow(),
-        },
-        window,
-        |layout| link_in_layout(layout, cursor),
-    )
+    with_render_text_layout(scale_factor, text, Some(item_rc), size, window, cache, |layout| {
+        link_in_layout(layout, cursor)
+    })
     .flatten()
+}
+
+/// The byte offset into the raw text of the character under `cursor`,
+/// or of the nearest one on that line.
+/// `None` when nothing is laid out there.
+#[cfg(feature = "std")]
+pub fn byte_offset_under_cursor(
+    scale_factor: ScaleFactor,
+    text: Pin<&dyn crate::item_rendering::RenderText>,
+    item_rc: &crate::item_tree::ItemRc,
+    size: LogicalSize,
+    cursor: PhysicalPoint,
+    window: &crate::api::Window,
+    cache: Option<&TextLayoutCache>,
+) -> Option<usize> {
+    with_render_text_layout(scale_factor, text, Some(item_rc), size, window, cache, |layout| {
+        layout.byte_offset_from_point(cursor).0
+    })
+}
+
+/// Fills the highlight behind `range` and returns what recolors its glyphs.
+/// `None` when nothing of the range is on a drawn line.
+fn draw_selection_background<'a, R: GlyphRenderer>(
+    item_renderer: &mut R,
+    layout: &Layout,
+    range: core::ops::Range<usize>,
+    background: Color,
+    foreground: Color,
+    spans: &'a mut SelectionSpans,
+) -> Option<SelectionRendering<'a, R>> {
+    // When a piece of text is first selected, it gets an empty range like `1..1`. If the text
+    // starts with a multi-byte character then this selection would be within that character and
+    // parley would panic, so empty ranges are filtered out. The spans only feed drawing (the
+    // highlight fill and the glyph clip), so only the lines the clip lets through need any.
+    if range.is_empty() {
+        return None;
+    }
+    *spans = layout.selection_geometry(range, &draw::visible_band(item_renderer), |x| {
+        item_renderer.snap_selection_x(x)
+    });
+    if spans.is_empty() {
+        return None;
+    }
+    // Inside the clip, like the glyphs it sits under: a line box taller than the item would
+    // otherwise paint the highlight over whatever follows the item.
+    for rect in spans.backgrounds() {
+        item_renderer.fill_rectangle_with_color(rect, background);
+    }
+    // Selected glyphs are recolored by clipping, not by restyling the layout, so that a boundary
+    // landing inside a ligature cuts the glyph instead of recoloring all of it.
+    let foreground = item_renderer.platform_brush_for_color(&foreground)?;
+    Some(SelectionRendering { spans, foreground })
 }
 
 fn link_in_layout(layout: &Layout, cursor: PhysicalPoint) -> Option<std::string::String> {
     layout.paragraph_by_y(cursor.y_length()).and_then(|paragraph| {
-        let paragraph_y: f64 = paragraph.y.cast::<f64>().get();
+        // Where the paragraph is drawn: `y_offset` carries the vertical alignment.
+        let paragraph_y: f64 = (layout.y_offset + paragraph.y).cast::<f64>().get();
 
         paragraph
             .links
@@ -373,6 +509,13 @@ pub fn draw_text_input(
 
     let scale_factor = item_renderer.scale_factor();
 
+    let (selection_background, selection_foreground) = item_renderer.window()
+        .text_selection_colors(text_input.read_only())
+        .unwrap_or((text_input.selection_background_color(), text_input.selection_foreground_color()));
+    let cursor = visual_representation
+        .cursor_position
+        .map(|cursor_pos| (cursor_pos, text_input.text_cursor_width() * scale_factor));
+
     let layout_builder =
         shaping_builder(text_input, Some(item_rc), text_input.wrap(), scale_factor);
 
@@ -401,36 +544,15 @@ pub fn draw_text_input(
             );
 
             if render {
-                // When a piece of text is first selected, it gets an empty range like `1..1`. If
-                // the text starts with a multi-byte character then this selection would be within
-                // that character and parley would panic, so empty ranges are filtered out. The
-                // spans only feed drawing (the highlight fill and the glyph clip), so only the
-                // lines the clip lets through need any.
-                let selection_spans = if selection_range.is_empty() {
-                    SelectionSpans::default()
-                } else {
-                    layout.selection_geometry(selection_range, &draw::visible_band(item_renderer))
-                };
-                // Inside the clip, like the glyphs it sits under: a line box taller than the item
-                // would otherwise paint the highlight over whatever follows the input.
-                // Selected glyphs are recolored by clipping, not by restyling the layout, so that
-                // a boundary landing inside a ligature cuts the glyph instead of recoloring all
-                // of it.
-                let selection = if selection_spans.is_empty() {
-                    None
-                } else {
-                    let (background, foreground) = item_renderer.window()
-                        .text_selection_colors(text_input.read_only())
-                        .unwrap_or_else(|| (
-                            text_input.selection_background_color(),
-                            text_input.selection_foreground_color(),
-                        ));
-                    for rect in selection_spans.backgrounds() {
-                        item_renderer.fill_rectangle_with_color(rect, background);
-                    }
-                    item_renderer.platform_brush_for_color(&foreground)
-                        .map(|foreground| SelectionRendering { spans: &selection_spans, foreground })
-                };
+                let mut selection_spans = SelectionSpans::default();
+                let selection = draw_selection_background(
+                    item_renderer,
+                    layout,
+                    selection_range,
+                    selection_background,
+                    selection_foreground,
+                    &mut selection_spans,
+                );
 
                 layout.draw(
                     item_renderer,
@@ -440,11 +562,11 @@ pub fn draw_text_input(
                     selection.as_ref(),
                 );
 
-                if let Some(cursor_pos) = visual_representation.cursor_position {
+                if let Some((cursor_pos, cursor_width)) = cursor {
                     let cursor_rect = layout.cursor_rect_for_byte_offset(
                         cursor_pos,
                         visual_representation.cursor_affinity,
-                        text_input.text_cursor_width() * scale_factor,
+                        cursor_width,
                     );
                     item_renderer
                         .fill_rectangle_with_color(cursor_rect, visual_representation.cursor_color);
@@ -489,16 +611,6 @@ fn text_size_impl(
     cache: Option<&TextLayoutCache>,
 ) -> Option<LogicalSize> {
     let scale_factor = scale_factor?;
-
-    // Evaluate the properties that `shape_paragraphs` reads before borrowing font_context: they
-    // can trigger property bindings that re-enter text_size for other elements, which would panic
-    // on a second borrow_mut(). Afterwards they are clean, so shaping can read them again -- now
-    // without re-entering -- inside the cache entry's dependency tracker.
-    let _ = text_item.font_request(item_rc);
-    let _ = text_item.stroke();
-    let _ = text_item.link_color();
-    let _ = text_item.text();
-
     let window_adapter = window_adapter?;
 
     // Only `layout()`'s elision glyph reads this, and `TextOverflow::Clip` never asks for one.
@@ -548,24 +660,23 @@ fn text_content_widths_impl(
     cache: Option<&TextLayoutCache>,
 ) -> Option<crate::renderer::ContentWidths> {
     let scale_factor = scale_factor?;
-
-    // See text_size(): evaluate properties before borrowing font_context. Afterwards they are
-    // clean, so `compute` can read them again -- now without re-entering -- inside the cache
-    // entry's dependency tracker.
-    let _ = text_item.font_request(item_rc);
-    let _ = text_item.text();
-
     let ctx = ctx?;
-    let mut font_ctx = ctx.font_context().borrow_mut();
 
     // Reads the text, the font request and the line limit, so the cache entry depends on all
     // three. Nothing else feeds the widths: the wrap mode, the width and the color don't.
-    let compute = |font_ctx: &mut parley::FontContext| {
+    // Reads them before borrowing the font context; see `shape_paragraphs`.
+    let compute = || {
         let layout_builder =
             shaping::content_widths_builder(text_item.font_request(item_rc), scale_factor);
+        let text = text_item.text();
+        let line_limit = text_item.line_limit();
 
-        let paragraphs_without_linebreaks =
-            create_text_paragraphs(&layout_builder, font_ctx, text_item.text(), Color::default());
+        let paragraphs_without_linebreaks = create_text_paragraphs(
+            &layout_builder,
+            &mut ctx.font_context().borrow_mut(),
+            text,
+            Color::default(),
+        );
 
         // No line breaking needed: parley derives the content widths from the break
         // opportunities. Paragraphs stack vertically, so both widths are the widest.
@@ -573,7 +684,7 @@ fn text_content_widths_impl(
         // that are not drawn, from both widths.
         let (min, max) = paragraphs_without_linebreaks
             .iter()
-            .take(text_item.line_limit().unwrap_or(usize::MAX))
+            .take(line_limit.unwrap_or(usize::MAX))
             .fold((0., 0.), |(min, max), p| {
                 let w = p.layout.calculate_content_widths();
                 (f32::max(min, w.min), f32::max(max, w.max))
@@ -587,20 +698,19 @@ fn text_content_widths_impl(
     // Without a window there is no way to notice a scale factor change, and the shaped
     // advances are in physical pixels, so an entry kept across one would be wrong.
     let Some((cache, window_adapter)) = cache.zip(window_adapter) else {
-        return Some(compute(&mut font_ctx));
+        return Some(compute());
     };
     cache.clear_if_scale_factor_changed(window_adapter.window());
-    Some(cache.content_widths(item_rc, || compute(&mut font_ctx)))
+    Some(cache.content_widths(item_rc, compute))
 }
 
 pub fn char_size(
-    font_ctx: &mut parley::FontContext,
-    text_item: Pin<&dyn crate::item_rendering::HasFont>,
-    item_rc: &crate::item_tree::ItemRc,
+    font_ctx: &mut FontContext,
+    font_request: &FontRequest,
+    line_height_factor: Option<f32>,
     ch: char,
 ) -> Option<LogicalSize> {
-    let font_request = text_item.font_request(item_rc);
-    let font = font_request.query_fontique(&mut font_ctx.collection, &mut font_ctx.source_cache)?;
+    let font = &font_ctx.query_font(font_request)?.font;
 
     let char_map = font.charmap()?;
 
@@ -626,33 +736,32 @@ pub fn char_size(
         &location,
     );
     let natural_line_height = font_metrics.ascent - font_metrics.descent;
-    let line_height = font_request
-        .line_height_for_natural_height(natural_line_height)
-        .unwrap_or(natural_line_height);
+    let line_height = natural_line_height * line_height_factor.unwrap_or(1.0);
 
     Some(LogicalSize::from_lengths(advance_width, LogicalLength::new(line_height)))
 }
 
 /// The height of one line of text: what a shaped single-line layout reports.
 pub fn text_line_height(
-    font_ctx: &mut parley::FontContext,
+    font_ctx: &mut FontContext,
     font_request: &FontRequest,
+    line_height_factor: Option<f32>,
 ) -> Option<LogicalLength> {
     let pixel_size = font_request.pixel_size.unwrap_or(DEFAULT_FONT_SIZE);
-    shaping::line_height_ratio(font_ctx, font_request).map(|ratio| pixel_size * ratio)
+    shaping::line_height_ratio(font_ctx, font_request, line_height_factor)
+        .map(|ratio| pixel_size * ratio)
 }
 
 pub fn font_metrics(
-    font_ctx: &mut parley::FontContext,
+    font_ctx: &mut FontContext,
     font_request: FontRequest,
 ) -> crate::items::FontMetrics {
     let logical_pixel_size = font_request.pixel_size.unwrap_or(DEFAULT_FONT_SIZE).get();
 
-    let Some(font) =
-        font_request.query_fontique(&mut font_ctx.collection, &mut font_ctx.source_cache)
-    else {
+    let Some(font) = font_ctx.query_font(&font_request) else {
         return crate::items::FontMetrics::default();
     };
+    let font = &font.font;
 
     let face = skrifa::FontRef::from_index(font.blob.data(), font.index).unwrap();
     let location = face.axes().location(font.synthesis.variation_settings());

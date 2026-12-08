@@ -900,6 +900,7 @@ impl AppController {
             |request_id| ClientRequest::ThreadQueueAdd {
                 request_id,
                 params: ThreadQueueAddParams {
+                    responsesapi_client_metadata: None,
                     thread_id,
                     input: vec![session::text_input(text)],
                     client_user_message_id,
@@ -989,6 +990,7 @@ impl AppController {
             |request_id| ClientRequest::ThreadItemsList {
                 request_id,
                 params: ThreadItemsListParams {
+                    defer_output: None,
                     thread_id,
                     turn_id: Some(turn_id),
                     cursor: None,

@@ -31,7 +31,7 @@ Broader GUI contract: repository `GUI.md`.
 - 2026-11-03 user authorizes next memory release candidate, 0.4.0-rc.10, through the configured signed GitHub Actions pipeline.
 - Search performs immediate case-insensitive title/current-summary matching, then bounded multithreaded fuzzy search over current summaries. No model call per query; cancel obsolete searches.
 - Track Mac/games free space; clean identified stale build junk only when needed.
-- Native Slint 1.18.1; bound transcript memory; no idle repaint polling.
+- Native Slint 1.19.1; bound transcript memory; no idle repaint polling.
 - 2026-10-30 supersedes milestone publication: no further 0.4.0 binaries published before feature-complete, verified release-candidate readiness. Source commits/pushes and local fixture builds continue. Signed Windows x64 ZIP via CI; Mac compile only. Final requires full acceptance; prior releases historical.
 - Commit/push main directly; no draft PR workflow. CI builds/signs/verifies/publishes releases with persistent incremental caches; no unsigned fallback.
 - Never run GUI tests or launch this project's GUI on Sean's Mac unless the user explicitly says "test the GUI on this Mac"; use Windows hosts.
@@ -39,6 +39,8 @@ Broader GUI contract: repository `GUI.md`.
 - Stable 0.3.0 is authorized with the fast profile and Windows x64 ZIP publication only; compile the Mac build but do not publish it.
 - Verify GitHub asset digest before deleting local build outputs.
 - Games benchmark: 1,000 stored conversations, eight active streams, 10,000-message conversation; compare 0.3.x memory/scroll/switch latency. Stop fixture process at 32,000,000,000 bytes, reduce workload tenfold; low host/guest headroom also stops tests. Never risk host OOM.
+
+- 2026-12-08 authorization: 0.5.10, unmodified latest released Goose, refresh direct Cargo dependencies, pin newest Rust nightly. Windows guarded acceptance and signed x64 ZIP through CI. Mac compile only.
 
 ## §I INTERFACES
 - I.scroll: wheel, scrollbar, Jump to latest in conversation pane.
@@ -392,6 +394,7 @@ T89|x|Release 0.5.6 with unmodified Goose 1.60.2 and model-specific GPT-6.2 work
 T90|x|Preserve pasted images through ordinary prompts, slash skills, queues and steers. Generated Windows clipboard and provider fixtures passed. Reject declared text-only models before sending|V119,V39,I.goose,I.distribution
 T91|x|Embed unmodified Goose 1.61.0 at 043d1be. Native model options, tools, hooks, context, saved sessions and clipboard passed on games. Guarded 1,000/eight/10,000 comparison passed against 0.3.4. docs/benchmarks/058-games-2026-11-25.json|V39,V45,V119,I.goose,I.distribution
 T92|x|High-contrast selection in both themes across transcript, editors, file viewer and terminal. Games passed all 12 rendered contrast checks and the guarded 1,000/eight/10,000 comparison with 0.3.4. docs/benchmarks/059-games-2026-11-25.json|V37,V45,V120,I.distribution
+T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, seven native cases and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
 
 0.5.9 release acceptance: CI 45721108874 attempt 3 compiled macOS and passed 878 Windows Rust tests, 44 signed native cases, migration, catalog and scroll. Verified public ZIP digest, Authenticode publisher and timestamp, online and bundled attestations, and 12 native contrast captures on the downloaded binary. docs/benchmarks/059-release-ci-2026-11-26.json.
 
@@ -1026,3 +1029,7 @@ B326|2026-11-24|Goose slash-skill expansion hid the kickoff images and OpenAI-co
 B327|2026-11-25|Native compaction fixture recognized only standalone summarization. Goose 1.61.0 first requests a summary inside the conversation and archives the raw reply before storing the active summary|V85; verify active context, visibility and tool-free fallback on Windows.
 B328|2026-11-25|Rich and plain transcript selection reused the row-selection fill, almost invisible over the message surface. Other inputs mixed tinted surfaces and OS-dependent colors|V120
 B329|2026-11-25|The color fixture searched for the forwarding editor before the modal had settled. Wait for the dialog and select through its initial native keyboard focus|V120
+
+B330|2026-12-08|Windows UI Automation during settings replacement reached item index 93 in a one-item tree. The adapter decoded old node IDs against recycled component slots|V103; retain weak references to published items and allocate distinct node IDs across component lifetimes
+
+B331|2026-12-08|Nightly Cargo test replaced the shared target/debug Windows executable after release-profile compilation. Existing CI copied it after both builds|V25,V46; stage Windows executable and matching official PDB before test builds

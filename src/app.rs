@@ -2131,9 +2131,9 @@ const LINUX_MONO_FALLBACKS: &[&str] = &[
 /// ask fontconfig (through Slint's font collection) for its `monospace`
 /// match, then try the common families.
 fn linux_mono_font() -> String {
-    use slint::fontique_011::fontique::GenericFamily;
+    use slint::fontique_012::fontique::GenericFamily;
 
-    let mut collection = slint::fontique_011::shared_collection();
+    let mut collection = slint::fontique_012::shared_collection();
     let monospace = collection.generic_families(GenericFamily::Monospace).next();
     let mut installed: Vec<String> = monospace
         .and_then(|id| collection.family_name(id).map(str::to_string))

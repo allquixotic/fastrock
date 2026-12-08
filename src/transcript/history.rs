@@ -792,6 +792,7 @@ mod tests {
 
     fn message(id: &str) -> ThreadItem {
         ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+            moderation: None,
             id: id.to_string(),
             text: id.to_string(),
             phase: None,
@@ -964,6 +965,7 @@ mod tests {
             data: items
                 .iter()
                 .map(|id| codex_app_server_protocol::ThreadItemEntry {
+                    output_deferred: false,
                     turn_id: "t".to_string(),
                     item: message(id),
                     started_at_ms: None,

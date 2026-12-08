@@ -1085,7 +1085,6 @@ component PatchFileRow inherits Card {
                 LinkButton {
                     text: "Open diff";
                     text-color: Theme.text-muted;
-                    y: (parent.height - self.height) / 2;
                     clicked => {
                         TranscriptState.block-action(root.block.id, "open-diff");
                     }
@@ -1519,7 +1518,6 @@ component CardHeaderRow inherits HorizontalLayout {
     }
     if root.block.detail != "": LinkButton {
         text: root.block.detail;
-        y: (parent.height - self.height) / 2;
         clicked => {
             TranscriptState.block-action(root.block.id, "open-source");
         }
@@ -1527,7 +1525,6 @@ component CardHeaderRow inherits HorizontalLayout {
     if root.block.copyable: LinkButton {
         text: "Copy";
         text-color: Theme.text-muted;
-        y: (parent.height - self.height) / 2;
         clicked => {
             TranscriptState.block-action(root.block.id, "copy-message");
         }

@@ -1242,6 +1242,8 @@ fn list_params(
         ancestor_thread_id: None,
         attached_to_thread_id: None,
         excluded_thread_ids: None,
+        current_account_only: false,
+        include_attached_threads: false,
     }
 }
 

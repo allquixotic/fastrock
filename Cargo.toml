@@ -1,6 +1,6 @@
 [package]
 name = "fastrock"
-version = "0.5.9"
+version = "0.5.10"
 edition = "2024"
 rust-version = "1.95.0"
 license = "Apache-2.0"
@@ -56,14 +56,14 @@ dunce = { workspace = true }
 futures = { workspace = true }
 # Goose's optional source-symbol parser conflicts with the retained UI protocol's
 # native tree-sitter ABI. Tools and code mode do not require that feature.
-goose-runtime = { package = "goose", git = "https://github.com/aaif-goose/goose", rev = "043d1be6acfcf17c7efae8a5613497728b71de88", default-features = false, features = ["aws-providers", "rustls-tls", "system-keyring", "code-mode"] }
-goose-mcp = { git = "https://github.com/aaif-goose/goose", rev = "043d1be6acfcf17c7efae8a5613497728b71de88", default-features = false, features = ["bundled-mcp", "rustls-tls"] }
-goose-agent = { package = "oi-kit-agent", git = "https://github.com/aaif-goose/goose", rev = "043d1be6acfcf17c7efae8a5613497728b71de88" }
-goose-context-management = { package = "oi-kit-context-management", git = "https://github.com/aaif-goose/goose", rev = "043d1be6acfcf17c7efae8a5613497728b71de88" }
-goose-provider-types = { package = "oi-kit-provider-types", git = "https://github.com/aaif-goose/goose", rev = "043d1be6acfcf17c7efae8a5613497728b71de88" }
-sha2 = "0.11.1"
+goose-runtime = { package = "goose", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454", default-features = false, features = ["aws-providers", "rustls-tls", "system-keyring", "code-mode"] }
+goose-mcp = { git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454", default-features = false, features = ["bundled-mcp", "rustls-tls"] }
+goose-agent = { package = "oi-kit-agent", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454" }
+goose-context-management = { package = "oi-kit-context-management", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454" }
+goose-provider-types = { package = "oi-kit-provider-types", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454" }
+sha2 = "0.11.3"
 hex = "0.4.3"
-regex = "1.13.1"
+regex = "1.13.2"
 serde_yaml = { version = "0.9.34", default-features = false }
 yaml-edit = "0.3.6"
 tempfile = { workspace = true }
@@ -71,8 +71,8 @@ hmac = "0.13.0"
 tokio-util = { version = "0.7.20", features = ["compat", "codec"] }
 image = { workspace = true, features = ["png", "jpeg", "gif", "webp"] }
 # Version matches Slint: native glyph hit-testing and renderer invalidation.
-i-slint-core = { version = "=1.18.1", features = ["shared-parley"] }
-i-slint-backend-winit = { version = "=1.18.1", default-features = false, features = ["renderer-software"] }
+i-slint-core = { version = "=1.19.1", features = ["shared-parley"] }
+i-slint-backend-winit = { version = "=1.19.1", default-features = false, features = ["renderer-software"] }
 notify-rust = { workspace = true }
 pulldown-cmark = { workspace = true }
 portable-pty = "0.9.0"
@@ -96,13 +96,13 @@ slint = { workspace = true, features = [
     # in the workspace.
     "unstable-winit-030",
     # Resolves fontconfig's `monospace` family on Linux (`app.rs`).
-    "unstable-fontique-011",
+    "unstable-fontique-012",
 ] }
 thiserror = { workspace = true }
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls", "stream"] }
 axum = { version = "0.8.9", default-features = false, features = ["http1", "json", "tokio"] }
 keyring = { version = "4.2.0", features = ["apple-native-keyring-store", "windows-native-keyring-store"] }
-keyring-core = "1.0.1"
+keyring-core = "1.1.0"
 csv = "1.4.0"
 chrono = { version = "0.4.45", features = ["serde"] }
 tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-native-roots"] }
@@ -127,7 +127,7 @@ webbrowser = { workspace = true }
 # Slint's font discovery links fontconfig at build time unless it is loaded
 # with dlopen; dlopen keeps Linux builds free of system -dev packages.
 [target.'cfg(target_os = "linux")'.dependencies]
-i-slint-common = { version = "=1.18.1", features = ["fontconfig-dlopen"] }
+i-slint-common = { version = "=1.19.1", features = ["fontconfig-dlopen"] }
 # Probes for OpenGL libraries before choosing the renderer (`platform.rs`).
 libc = { workspace = true }
 
@@ -149,7 +149,7 @@ slint-build = { workspace = true, features = ["compat-1-18"] }
 
 [dev-dependencies]
 accesskit = "0.25.2"
-accesskit_consumer = "0.39.2"
+accesskit_consumer = "0.39.3"
 tokio = { workspace = true, features = ["test-util"] }
 git2 = "0.21.0"
 async-trait = "0.1.92"
@@ -163,33 +163,33 @@ default-members = ["."]
 resolver = "2"
 
 [workspace.dependencies]
-codex-exec-server = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-code-mode-host = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-http-client = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-otel-trace-websocket = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-windows-sandbox = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-utils-process = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-utils-pty = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-model-provider-info = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-anyhow = "1.0.104"
+codex-exec-server = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-code-mode-host = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-http-client = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-otel-trace-websocket = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-windows-sandbox = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-utils-process = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-utils-pty = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-model-provider-info = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+anyhow = "1.0.105"
 arboard = { version = "3.7.0", features = ["wayland-data-control"] }
 base64 = "0.23.1"
-clap = "4.6.7"
-codex-ansi-escape = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-app-server-protocol = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-async-utils = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-aws-auth = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-config = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-context-fragments = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-feedback = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-file-search = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-git-utils = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-login = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-protocol = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-utils-absolute-path = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-utils-cli = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-utils-home-dir = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
-codex-utils-path-uri = { git = "https://github.com/openai/codex", rev = "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a" }
+clap = "4.6.10"
+codex-ansi-escape = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-app-server-protocol = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-async-utils = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-aws-auth = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-config = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-context-fragments = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-feedback = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-file-search = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-git-utils = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-login = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-protocol = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-utils-absolute-path = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-utils-cli = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-utils-home-dir = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
+codex-utils-path-uri = { git = "https://github.com/openai/codex", rev = "29eb79e9866b3262a777fdf8195c1b9e63684c91" }
 dirs = "7.0.0"
 dunce = "1.0.5"
 futures = { version = "0.3.34", default-features = false }
@@ -198,23 +198,23 @@ notify-rust = "4.19.0"
 pulldown-cmark = { version = "0.13.6", default-features = false }
 rfd = "0.18.0"
 serde = { version = "1.0.229", features = ["rc"] }
-serde_json = "1.0.154"
+serde_json = "1.0.157"
 shlex = "2.0.1"
 similar = "3.2.1"
-slint = { version = "=1.18.1", default-features = false }
+slint = { version = "=1.19.1", default-features = false }
 thiserror = "2.0.21"
 tokio = "1.54.1"
-toml = "1.2.1"
-toml_edit = "0.25.19"
-url = "2.5.8"
+toml = "1.2.3"
+toml_edit = "0.25.21"
+url = "2.5.9"
 tracing = "0.1.44"
 tracing-appender = "0.2.5"
 tracing-subscriber = "0.3.23"
-uuid = "1.29.2"
-webbrowser = "1.2.6"
+uuid = "1.29.3"
+webbrowser = "1.2.8"
 libc = "0.2.191"
-windows-sys = "0.61.2"
-slint-build = { version = "=1.18.1", default-features = false }
+windows-sys = "0.101.0"
+slint-build = { version = "=1.19.1", default-features = false }
 pretty_assertions = "1.4.1"
 tempfile = "3.27.0"
 
@@ -324,14 +324,17 @@ codegen-units = 256
 strip = "none"
 
 [patch.crates-io]
+# Match the Codex support workspace's SQLite backend and shared SQLx traits.
+sqlx-core = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
+sqlx-sqlite = { git = "https://github.com/transact-rs/sqlx", rev = "10462fa4414c6c7f1ed1d39bb31678e3b726878c" }
 i-slint-core = { path = "third_party/slint/i-slint-core" }
 i-slint-backend-winit = { path = "third_party/slint/i-slint-backend-winit" }
 crossterm = { git = "https://github.com/openai-oss-forks/crossterm", rev = "ed1cdab335221515706178d68495bba2aed1924f" }
-tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "0e5b2d73aa18dd9f0a50ee9ff199d5aef7594186" }
-tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }
+tokio-tungstenite = { git = "https://github.com/openai-oss-forks/tokio-tungstenite", rev = "7447c427513cfe685f236e1ac0513c4ea3dd9c0b" }
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "bc589d684755a8c02da0fc7e58d0861cbfc306f1" }
 
 [patch."ssh://git@github.com/openai-oss-forks/tungstenite-rs.git"]
-tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "4fffad30fe373adbdcffab9545e9e9bf4f2fc19f" }
+tungstenite = { git = "https://github.com/openai-oss-forks/tungstenite-rs", rev = "bc589d684755a8c02da0fc7e58d0861cbfc306f1" }
 
 # Explicit rendering/text entries retained for historical release receipts; runtime defaults also use opt=2.
 

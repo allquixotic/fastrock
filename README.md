@@ -6,7 +6,7 @@ rebuilt using Slint buttons, editors, lists, layouts and dialogs. Rally document
 occupy their own horizontal tabs under the permanent Rally sidebar project.
 Conversations use the sidebar and a separate title/action header.
 
-Fastrock 0.5.9 embeds unmodified Goose **1.61.0** and vwork
+Fastrock 0.5.10 embeds unmodified Goose **1.62.0** and vwork
 **0.4.2**. No separate Goose or vwork installation is required. Goose runs on
 Fastrock's Tokio runtime through bounded memory streams. Existing Goose
 configuration, credentials, extensions and sessions remain separate from Fastrock
@@ -44,7 +44,7 @@ available, without selecting a more expensive model.
 
 ## Releases
 
-[Fastrock **0.5.9**](https://github.com/allquixotic/fastrock/releases/tag/v0.5.9)
+[Fastrock **0.5.10**](https://github.com/allquixotic/fastrock/releases/tag/v0.5.10)
 is distributed as a signed Windows x64 ZIP. Extract it and run `fastrock.exe`;
 no separate Goose or vwork installation is needed. Use **Quit** in an older
 version's tray menu before launching the new version. See
@@ -58,7 +58,8 @@ matching PDB and dSYM archives are available with that release.
 
 ## Build from source
 
-Current builds use optimization level 2 for application code and dependencies,
+Current builds use Rust nightly-2026-12-08, pinned in `rust-toolchain.toml`.
+The build uses optimization level 2 for application code and dependencies,
 no debug information, no LTO, 256 codegen units and incremental compilation.
 Build scripts remain unoptimized; symbol stripping is disabled. The software
 renderer avoids compiling a second GPU stack. See [build instructions](docs/releases.md).

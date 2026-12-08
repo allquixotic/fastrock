@@ -346,6 +346,7 @@ mod tests {
 
     fn agent_message(text: &str, phase: Option<MessagePhase>) -> ThreadItem {
         ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+            moderation: None,
             id: format!("a-{text}"),
             text: text.to_string(),
             phase,
@@ -366,6 +367,7 @@ mod tests {
 
     fn completed_item(thread: &str, turn: &str, item: ThreadItem) -> ServerNotification {
         ServerNotification::ItemCompleted(ItemCompletedNotification {
+            content_token_count: None,
             item,
             thread_id: thread.to_string(),
             turn_id: turn.to_string(),

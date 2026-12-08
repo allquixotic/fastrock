@@ -1580,6 +1580,7 @@ mod tests {
     #[test]
     fn sign_in_needed_only_without_openai_login() {
         let response = |account: Option<Account>, requires_openai_auth: bool| GetAccountResponse {
+            user_id: None,
             account,
             requires_openai_auth,
             workspace_routing: None,

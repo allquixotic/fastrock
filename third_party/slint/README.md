@@ -1,6 +1,6 @@
-# Slint 1.18.1 GUI bridges
+# Slint 1.19.1 GUI bridges
 
-`i-slint-core` is the crates.io 1.18.1 source package with five changed files.
+`i-slint-core` is the crates.io 1.19.1 source package with four changed files.
 Cargo downloaded-package metadata and its nested lockfile are omitted. Slint
 licenses and copyright notices are preserved unchanged.
 
@@ -9,8 +9,6 @@ licenses and copyright notices are preserved unchanged.
   `rich_text_cursor` bridge to the existing cached shaped layout and draw
   rich selections/carets using native selection geometry. Use the window's
   selection palette for rich text and native text inputs when configured.
-- `textlayout/sharedparley/shaping.rs`: preserve rich paragraph byte ranges in
-  the plain text used for native cursor hit-testing and selection painting.
 - `items/text.rs`: internal rich-text anchor/cursor, selection colors and caret
   properties. These add no Slint language API or new layout pass.
 - `item_rendering.rs`: forward these properties through `RenderText`, retaining
@@ -27,7 +25,7 @@ Keep each bridge until an upstream Slint release provides the corresponding
 public behavior. Remove the Cargo override and vendor directory only after all
 bridges can use upstream APIs and Windows rendering/interaction tests pass.
 
-`i-slint-backend-winit` retains the crates.io 1.18.1 package, including licensing.
+`i-slint-backend-winit` retains the crates.io 1.19.1 package, including licensing.
 `renderer/sw.rs` uses `retained_buffer.rs` on Windows: dirty regions rasterize into
 private CPU storage and every native redraw presents the complete retained frame.
 False buffer-age reports after RDP surface loss therefore need no full text redraw.
@@ -44,3 +42,9 @@ destruction prunes dead component identities/text caches. Regression coverage:
 `tests/accesskit_focus.rs` (real AccessKit consumer) and
 `dev/windows-accessibility-smoke.py` (active Windows UI Automation). Tracks
 [upstream Slint #10269](https://github.com/slint-ui/slint/issues/10269).
+
+On 1.19.1, AccessKit assigns a unique node ID to each accessible item for
+the window lifetime. The published node holds a weak reference to that item.
+A delayed Windows UI Automation action after a settings page is replaced can
+therefore resolve only its original control. Dirty updates use the same weak
+reference. TextRun nodes retain Slint’s parent and sub-index encoding.

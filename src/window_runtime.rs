@@ -111,9 +111,10 @@ mod tests {
             height: 200px;
             background: #f2f2f2;
             in property <color> patch-color: #cc0000;
+            in property <length> clip-height: 135px;
             Rectangle { x: 270px; y: 150px; width: 20px; height: 20px; background: root.patch-color; }
             Rectangle {
-                x: 10px; y: 10px; width: 150px; height: 80px;
+                x: 10px; y: 10px; width: 150px; height: root.clip-height;
                 background: #cceeff;
                 clip: true;
                 StyledText {
@@ -222,27 +223,26 @@ mod tests {
         );
 
         let mut link_rows = std::collections::HashSet::new();
-        let mut file_hit = false;
-        for y in (15..90).step_by(2) {
+        let mut file_hit = None;
+        for y in (15..145).step_by(2) {
             for x in (15..115).step_by(2) {
                 if let Some(url) = link_at(scene.window(), x as f32, y as f32) {
                     match url.as_str() {
                         "https://example.com/a?b=1" => {
                             link_rows.insert(y / 20);
                         }
-                        "file:///tmp/a%20b.txt#L7" => file_hit = true,
+                        "file:///tmp/a%20b.txt#L7" => file_hit = Some((x as f32, y as f32)),
                         _ => panic!("unexpected glyph destination: {url}"),
                     }
                 }
             }
         }
         assert!(link_rows.len() >= 2, "hit wrapped link on multiple lines");
-        assert!(
-            file_hit,
-            "hit the adjacent file link without confusing destinations"
-        );
+        let (file_x, file_y) = file_hit.expect("hit the adjacent file link");
+        // Clip the measured glyph regardless of the platform font's line height.
+        scene.set_clip_height(file_y - 10.0 - 1.0);
         assert_eq!(
-            link_at(scene.window(), 20.0, 95.0),
+            link_at(scene.window(), file_x, file_y),
             None,
             "clipped glyphs must not hit"
         );
@@ -305,7 +305,7 @@ mod tests {
             "selection must draw its background"
         );
         assert_eq!(
-            link_at(scene.window(), 20.0, 95.0),
+            link_at(scene.window(), file_x, file_y),
             None,
             "selection preserves clipping"
         );
@@ -465,7 +465,7 @@ mod tests {
     }
 }
 
-/// Slint 1.18.1 creates this message-only window only after the shell accepts
+/// Slint 1.19.1 creates this message-only window only after the shell accepts
 /// its icon. Keep OS-specific implementation knowledge in this pinned bridge.
 #[cfg(windows)]
 pub(crate) fn native_tray_registered() -> bool {

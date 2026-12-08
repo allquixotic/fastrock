@@ -193,6 +193,7 @@ impl AppController {
                 let request = ClientRequest::ModelList {
                     request_id: backend.next_request_id(),
                     params: ModelListParams {
+                        model_provider: None,
                         cursor: cursor.take(),
                         limit: None,
                         include_hidden: Some(true),

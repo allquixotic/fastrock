@@ -1309,6 +1309,7 @@ impl Transcript {
                 })
             } else {
                 ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+                    moderation: None,
                     id: item_id.to_string(),
                     text: String::new(),
                     phase: None,
@@ -2135,6 +2136,7 @@ mod tests {
 
     fn agent(id: &str, text: &str) -> ThreadItem {
         ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+            moderation: None,
             id: id.to_string(),
             text: text.to_string(),
             phase: None,
@@ -2163,6 +2165,7 @@ mod tests {
 
     fn completed(item: ThreadItem) -> ServerNotification {
         ServerNotification::ItemCompleted(ItemCompletedNotification {
+            content_token_count: None,
             item,
             thread_id: "t".to_string(),
             turn_id: "turn-1".to_string(),
@@ -2499,6 +2502,7 @@ mod tests {
         apply(
             &mut transcript,
             ServerNotification::ItemCompleted(ItemCompletedNotification {
+                content_token_count: None,
                 item: agent("a1", "one"),
                 thread_id: "t".to_string(),
                 turn_id: "turn-2".to_string(),
@@ -2547,6 +2551,7 @@ mod tests {
 
     fn completed_in(turn_id: &str, item: ThreadItem) -> ServerNotification {
         ServerNotification::ItemCompleted(ItemCompletedNotification {
+            content_token_count: None,
             item,
             thread_id: "t".to_string(),
             turn_id: turn_id.to_string(),

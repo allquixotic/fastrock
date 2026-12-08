@@ -206,6 +206,7 @@ mod tests {
     #[test]
     fn v6_async_pending_uses_message_identity_and_survives_turn_completion() {
         let item = ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+            moderation: None,
             id: "call".into(),
             text: "Which ticket?".into(),
             phase: None,
@@ -228,6 +229,7 @@ mod tests {
             pending(
                 "thread",
                 &ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+                    moderation: None,
                     id: "plain".into(),
                     text: "Ordinary message".into(),
                     phase: None,

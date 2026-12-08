@@ -1037,7 +1037,9 @@ mod tests {
 
     fn agent_message(turn_id: &str, text: &str) -> ServerNotification {
         ServerNotification::ItemCompleted(ItemCompletedNotification {
+            content_token_count: None,
             item: ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+                moderation: None,
                 id: "m".to_string(),
                 text: text.to_string(),
                 phase: None,

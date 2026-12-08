@@ -216,6 +216,7 @@ pub(super) async fn generate(
         .request(ClientRequest::ModelList {
             request_id: backend.next_request_id(),
             params: ModelListParams {
+                model_provider: None,
                 cursor: None,
                 limit: Some(100),
                 include_hidden: Some(true),

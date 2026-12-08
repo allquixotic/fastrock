@@ -848,6 +848,7 @@ impl AppController {
             return;
         }
         let params = ThreadItemsListParams {
+            defer_output: None,
             thread_id: thread_id.clone(),
             turn_id: Some(turn_id),
             cursor: None,

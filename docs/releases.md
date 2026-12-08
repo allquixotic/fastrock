@@ -1,3 +1,9 @@
+# Fastrock 0.5.10
+
+Fastrock embeds Goose 1.62.0 and uses Slint 1.19.1 for the native interface. The Windows x64 build uses Rust nightly-2026-12-08. All 61 direct registry crates resolve to their latest stable versions as of December 8. The Codex protocol and support crates use 0.170.0. Later releases through 0.174.0 require an older image decoder than Slint accepts. [Dependency versions and source revisions](benchmarks/0510-dependencies-2026-12-08.json)
+
+On Windows 11, 878 Rust tests and seven native acceptance cases passed. The guarded benchmark completed at 1,000 conversations, eight concurrent streams and 10,000 history messages. [Windows verification](benchmarks/0510-games-2026-12-08.json)
+
 # Fastrock 0.5.9 stable
 
 Text selection uses white lettering on blue for read-only content and white on teal for editable fields in both light and dark mode. [Windows x64 release](https://github.com/allquixotic/fastrock/releases/tag/v0.5.9).

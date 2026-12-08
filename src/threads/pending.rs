@@ -203,6 +203,7 @@ impl AppController {
                     .request::<ThreadQueueUpdateResponse>(ClientRequest::ThreadQueueUpdate {
                         request_id: backend.next_request_id(),
                         params: ThreadQueueUpdateParams {
+                            responsesapi_client_metadata: None,
                             thread_id,
                             queued_submission_id: submission_id,
                             input: input.clone(),

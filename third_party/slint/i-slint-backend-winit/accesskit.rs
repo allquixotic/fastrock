@@ -7,7 +7,8 @@ use std::ptr::NonNull;
 use std::rc::Weak;
 
 use accesskit::{
-    Action, ActionRequest, Live, Node, NodeId, Orientation, Role, Toggled, Tree, TreeId, TreeUpdate,
+    Action, ActionRequest, Live, Node, NodeId, Orientation, Role, Toggled, TreeId, TreeInfo,
+    TreeUpdate,
 };
 use i_slint_core::SharedString;
 use i_slint_core::accessibility::{
@@ -16,7 +17,7 @@ use i_slint_core::accessibility::{
 };
 use i_slint_core::api::Window;
 use i_slint_core::input::FocusReason;
-use i_slint_core::item_tree::{ItemTreeRc, ItemTreeRef, ItemTreeWeak};
+use i_slint_core::item_tree::{ItemTreeRc, ItemTreeRef, ItemTreeWeak, ItemWeak};
 use i_slint_core::items::{ItemRc, WindowItem};
 use i_slint_core::lengths::{LogicalPoint, ScaleFactor};
 use i_slint_core::window::{PopupWindowLocation, WindowInner};
@@ -67,11 +68,9 @@ impl AccessKitAdapter {
             ),
             window_adapter_weak: window_adapter_weak.clone(),
             nodes: NodeCollection {
-                next_component_id: 1,
-                free_component_ids: Default::default(),
+                next_node_id: 1,
                 root_node_id: NodeId(0),
-                components_by_id: Default::default(),
-                component_ids: Default::default(),
+                component_nodes: Default::default(),
                 all_nodes: Default::default(),
                 focused_node_tracker: Box::pin(PropertyTracker::new_with_dirty_handler(
                     DelegateFocusPropertyTracker {
@@ -230,12 +229,7 @@ impl AccessKitAdapter {
     }
 
     pub fn unregister_item_tree(&mut self, component: ItemTreeRef) {
-        let component_ptr = ItemTreeRef::as_ptr(component);
-        if let Some(component_id) = self.nodes.component_ids.remove(&component_ptr) {
-            self.nodes.components_by_id.remove(&component_id);
-            self.nodes.free_component_ids.push(component_id);
-        }
-        self.nodes.text_state.component_destroyed(component);
+        self.nodes.forget_component(ItemTreeRef::as_ptr(component));
         self.reload_tree();
     }
 
@@ -272,7 +266,7 @@ impl AccessKitAdapter {
                             .as_ref()
                             .evaluate_if_dirty(|| {
                                 let scale_factor = ScaleFactor::new(window.scale_factor());
-                                let Some(item) = self.nodes.item_rc_for_node_id(cached_node.id)
+                                let Some(item) = cached_node.item.upgrade()
                                 else {
                                     return Vec::new();
                                 };
@@ -328,19 +322,9 @@ impl AccessKitAdapter {
     }
 }
 
-const NODE_ID_INDEX_BITS: u32 = 16;
-const NODE_ID_INDEX_MASK: u64 = (1 << NODE_ID_INDEX_BITS) - 1; // 0xFFFF
-const NODE_ID_COMPONENT_BITS: u32 = 22;
-const NODE_ID_COMPONENT_MASK: u64 = (1 << NODE_ID_COMPONENT_BITS) - 1; // 0x3FFFFF
-
-// NodeIds for the TextRun children of a text input:
-//
-//   bits 38..=63 : sub-index, allocated per parent, never 0
-//   bits 0..=37  : the parent NodeId, which `encode_item_node_id` fits in exactly these bits
-//
-// A regular NodeId leaves the sub-index bits clear, so a non-zero sub-index is what tells the two
-// apart.
-const NODE_ID_PARENT_BITS: u32 = NODE_ID_INDEX_BITS + NODE_ID_COMPONENT_BITS;
+// Each accessible item gets a fresh 38-bit ID. TextRun children retain the
+// parent's ID in their low bits and use the remaining bits for the run index.
+const NODE_ID_PARENT_BITS: u32 = 38;
 const NODE_ID_PARENT_MASK: u64 = (1u64 << NODE_ID_PARENT_BITS) - 1;
 const NODE_ID_SUB_INDEX_BITS: u32 = u64::BITS - NODE_ID_PARENT_BITS;
 const NODE_ID_SUB_INDEX_MASK: u64 = (1u64 << NODE_ID_SUB_INDEX_BITS) - 1;
@@ -379,11 +363,14 @@ fn wraps_text_input(role: Role) -> bool {
     is_text_input_role(role) || role == Role::SpinButton
 }
 
+struct ComponentNodes {
+    owner: ItemTreeWeak,
+    ids: HashMap<u32, NodeId>,
+}
+
 struct NodeCollection {
-    next_component_id: u32,
-    free_component_ids: Vec<u32>,
-    components_by_id: HashMap<u32, ItemTreeWeak>,
-    component_ids: HashMap<NonNull<u8>, u32>,
+    next_node_id: u64,
+    component_nodes: HashMap<NonNull<u8>, ComponentNodes>,
     all_nodes: Vec<CachedNode>,
     root_node_id: NodeId,
     focused_node_tracker: Pin<Box<PropertyTracker<false, DelegateFocusPropertyTracker>>>,
@@ -413,13 +400,13 @@ impl NodeCollection {
                         self.focused_node_tracker
                             .as_ref()
                             .evaluate(|| {
-                                parent.accessible_string_property(
-                                    AccessibleStringProperty::DelegateFocus,
+                                i_slint_core::accessibility::accessible_focus_delegate_position(
+                                    &parent,
                                 )
                             })
-                            .and_then(|s| s.parse::<usize>().ok())
-                            .and_then(|i| {
-                                i_slint_core::accessibility::accessible_descendents(&parent).nth(i)
+                            .and_then(|position| {
+                                i_slint_core::accessibility::accessible_descendents(&parent)
+                                    .nth(position)
                             })
                             .unwrap_or(parent)
                     })
@@ -438,10 +425,10 @@ impl NodeCollection {
     }
 
     fn item_rc_for_node_id(&self, id: NodeId) -> Option<ItemRc> {
-        let component_id: u32 = ((id.0 >> NODE_ID_INDEX_BITS) & NODE_ID_COMPONENT_MASK) as _;
-        let index: u32 = (id.0 & NODE_ID_INDEX_MASK) as _;
-        let component = self.components_by_id.get(&component_id)?.upgrade()?;
-        Some(ItemRc::new(component, index))
+        // A UIA action may arrive after the control was replaced. Resolve only
+        // items in the published tree. TextRun actions belong to the parent.
+        let parent = NodeId(id.0 & NODE_ID_PARENT_MASK);
+        self.all_nodes.iter().find(|node| node.id == parent)?.item.upgrade()
     }
 
     fn find_node_id_by_item_rc(&mut self, mut item: ItemRc) -> NodeId {
@@ -450,33 +437,45 @@ impl NodeCollection {
         self.encode_item_node_id(&item)
     }
 
-    fn alloc_component_id(&mut self) -> u32 {
-        self.free_component_ids.pop().unwrap_or_else(|| {
-            let id = self.next_component_id;
-            self.next_component_id += 1;
-            id
-        })
+    fn forget_component(&mut self, component_ptr: NonNull<u8>) {
+        self.component_nodes.remove(&component_ptr);
+        self.text_state.component_destroyed_at(component_ptr);
+    }
+
+    /// Forgets the components that were destroyed without being unregistered: their
+    /// `unregister_item_tree` is skipped when it finds the adapter borrowed, such as while
+    /// building the tree destroys repeated components (#13670).
+    fn forget_destroyed_components(&mut self) {
+        let destroyed = self
+            .component_nodes
+            .iter()
+            .filter(|(_, component)| component.owner.upgrade().is_none())
+            .map(|(component_ptr, _)| *component_ptr)
+            .collect::<Vec<_>>();
+        for component_ptr in destroyed {
+            self.forget_component(component_ptr);
+        }
     }
 
     fn encode_item_node_id(&mut self, item: &ItemRc) -> NodeId {
         let component = item.item_tree();
         let component_ptr = ItemTreeRef::as_ptr(ItemTreeRc::borrow(component));
-        let component_id = match self.component_ids.get(&component_ptr) {
-            Some(&component_id) => component_id,
-            None => {
-                let component_id = self.alloc_component_id();
-                self.component_ids.insert(component_ptr, component_id);
-                self.components_by_id.insert(component_id, ItemTreeRc::downgrade(component));
-                component_id
-            }
-        };
-
-        debug_assert!(
-            (component_id as u64) <= NODE_ID_COMPONENT_MASK,
-            "component_id exceeds {NODE_ID_COMPONENT_BITS} bits"
-        );
-        let index = item.index();
-        NodeId((component_id as u64) << NODE_ID_INDEX_BITS | (index as u64 & NODE_ID_INDEX_MASK))
+        if self.component_nodes.get(&component_ptr).is_some_and(|nodes| nodes.owner.upgrade().is_none())
+        {
+            self.forget_component(component_ptr);
+        }
+        let nodes = self.component_nodes.entry(component_ptr).or_insert_with(|| ComponentNodes {
+            owner: ItemTreeRc::downgrade(component),
+            ids: HashMap::new(),
+        });
+        *nodes.ids.entry(item.index()).or_insert_with(|| {
+            // Never recycle an ID into a different component: UI Automation
+            // can hold an old element beyond any number of tree updates.
+            assert!(self.next_node_id <= NODE_ID_PARENT_MASK, "AccessKit node IDs exhausted");
+            let id = NodeId(self.next_node_id);
+            self.next_node_id += 1;
+            id
+        })
     }
 
     fn build_node_for_item_recursively(
@@ -547,7 +546,12 @@ impl NodeCollection {
 
         // Only the regular descendants: every emit pushes the TextRun children again, and
         // `accesskit_consumer` rejects a child that appears twice.
-        self.all_nodes.push(CachedNode { id, children: descendant_children, tracker });
+        self.all_nodes.push(CachedNode {
+            id,
+            item: item.downgrade(),
+            children: descendant_children,
+            tracker,
+        });
 
         nodes.push((id, node));
         nodes.extend(text_run_nodes);
@@ -582,16 +586,13 @@ impl NodeCollection {
             inner_item_rc.map_to_window(inner_geometry.origin) + window_position.to_vector();
         let physical_origin = (inner_absolute_origin * scale_factor).cast::<f64>();
 
-        let mut update =
-            TreeUpdate { nodes: Vec::new(), tree: None, tree_id: TreeId::ROOT, focus: NodeId(0) };
-
         // Borrows the font context itself, so we must not be holding it here.
         let emitted_runs = state.emit(
             window_adapter.renderer().as_core_renderer(),
             text_input.as_pin_ref(),
             &inner_item_rc,
             inner_geometry.size,
-            &mut update,
+            text_run_nodes,
             wrapper_node,
             wrapper_id,
             (physical_origin.x, physical_origin.y),
@@ -605,12 +606,10 @@ impl NodeCollection {
         {
             wrapper_node.add_action(Action::SetTextSelection);
         }
-
-        text_run_nodes.extend(update.nodes);
     }
 
-    fn tree_info(&self, root: NodeId) -> Tree {
-        let mut tree = Tree::new(root);
+    fn tree_info(&self, root: NodeId) -> TreeInfo {
+        let mut tree = TreeInfo::new(root);
         tree.toolkit_name = Some("Slint".into());
         tree.toolkit_version = Some(env!("CARGO_PKG_VERSION").into());
         tree
@@ -646,19 +645,11 @@ impl NodeCollection {
         // Destruction can re-enter while the adapter is borrowed. A deferred
         // rebuild cannot retain the dying ItemTreeRef, so sweep expired identities
         // here before allocating new IDs. Live component identities remain stable.
-        let previous_components = self.components_by_id.len();
-        self.components_by_id.retain(|id, component| {
-            if component.upgrade().is_some() {
-                true
-            } else {
-                self.free_component_ids.push(*id);
-                false
-            }
-        });
-        if self.components_by_id.len() != previous_components {
+        let previous_components = self.component_nodes.len();
+        self.forget_destroyed_components();
+        if self.component_nodes.len() != previous_components {
             self.text_state.clear_all();
         }
-        self.component_ids.retain(|_, id| self.components_by_id.contains_key(id));
 
         let popups = window_inner
             .active_popups()
@@ -693,6 +684,7 @@ impl NodeCollection {
             )
         });
         self.root_node_id = root_id;
+        self.forget_destroyed_components();
 
         TreeUpdate {
             nodes,
@@ -1009,6 +1001,7 @@ impl i_slint_core::properties::PropertyDirtyHandler for DelegateFocusPropertyTra
 
 struct CachedNode {
     id: NodeId,
+    item: ItemWeak,
     children: Vec<NodeId>,
     tracker: Pin<Box<PropertyTracker>>,
 }

@@ -674,6 +674,7 @@ mod tests {
             duration_ms: Some(1200),
         });
         let agent = ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+            moderation: None,
             id: "a".to_string(),
             text: "All **green**. :codex-followup[Ship it]{id=\"x\"}".to_string(),
             phase: None,
@@ -749,6 +750,7 @@ mod tests {
     #[test]
     fn text_views_name_the_message() {
         let agent = ThreadItem::untimed(ThreadItemPayload::AgentMessage {
+            moderation: None,
             id: "a".to_string(),
             text: "Done :codex-followup[Next]{id=\"x\"}".to_string(),
             phase: None,

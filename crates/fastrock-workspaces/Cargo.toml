@@ -22,12 +22,12 @@ required-features = ["http-fixtures"]
 
 [dependencies]
 anyhow.workspace = true
-vwork-engine = { package = "vwork", git = "https://github.com/allquixotic/vwork", rev = "afec4b21646c0dd818d54909101fb211d90f5978" }
+vwork-engine = { package = "vwork", git = "https://github.com/allquixotic/vwork", rev = "6cace47753ef090f2bbea47c1a8c87189da05f3f" }
 fjall = "=3.1.13"
 tempfile.workspace = true
 rayon = "1.12.0"
 base64.workspace = true
-sha2 = "0.11.1"
+sha2 = "0.11.3"
 hex = "0.4.3"
 git2 = "0.21.0"
 reqwest = { version = "0.13.5", default-features = false, features = ["json", "rustls"] }
@@ -39,5 +39,5 @@ tokio = { workspace = true, features = ["fs", "io-util", "macros", "net", "rt", 
 
 [dev-dependencies]
 tokio = { workspace = true, features = ["test-util"] }
-redb = "4.5.0"
-zstd = "0.14.3"
+redb = "5.0.1"
+zstd = "0.14.5"

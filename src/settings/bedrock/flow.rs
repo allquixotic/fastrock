@@ -1822,6 +1822,7 @@ mod tests {
         assert_eq!(
             account_label(
                 &GetAccountResponse {
+                    user_id: None,
                     account: Some(Account::AmazonBedrock {
                         uses_codex_managed_credentials: true,
                     }),
@@ -1833,6 +1834,7 @@ mod tests {
             "Amazon Bedrock credentials stored by Codex"
         );
         let aws = GetAccountResponse {
+            user_id: None,
             account: Some(Account::AmazonBedrock {
                 uses_codex_managed_credentials: false,
             }),
@@ -1848,6 +1850,7 @@ mod tests {
             "AWS credentials from the environment or the AWS SDK chain"
         );
         let signed_out = GetAccountResponse {
+            user_id: None,
             account: None,
             requires_openai_auth: true,
             workspace_routing: None,

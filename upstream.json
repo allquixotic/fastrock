@@ -1,10 +1,10 @@
 {
   "repository": "https://github.com/openai/codex",
-  "tag": "rust-v0.167.0",
-  "revision": "086ccc833bc9cf01024ad2dd6af7dbd421b6bf9a",
-  "version": "0.167.0",
+  "tag": "rust-v0.170.0",
+  "revision": "29eb79e9866b3262a777fdf8195c1b9e63684c91",
+  "version": "0.170.0",
   "rust": "1.95.0",
-  "v8": "150.4.0",
+  "v8": "152.2.0",
   "historicalPatches": [
     {
       "crate": "codex-model-provider",
@@ -23,5 +23,5 @@
     }
   ],
   "patches": [],
-  "note": "Current support crates are unmodified git dependencies; historical backend patches are retained as provenance and are not applied."
+  "note": "Unmodified support crates. Releases 0.171.0 through 0.174.0 require image =0.25.9, incompatible with Slint 1.19.1. Historical backend patches are not applied."
 }

@@ -1,5 +1,7 @@
 //! Storage-neutral workspace files. Adapters own transport and storage details.
 #![forbid(unsafe_code)]
+// The shared connection registry must prove Send/Sync through the embedded store.
+#![recursion_limit = "256"]
 
 use serde::{Deserialize, Serialize};
 use std::{future::Future, pin::Pin};

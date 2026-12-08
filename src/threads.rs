@@ -980,6 +980,7 @@ impl AppController {
             |request_id| ClientRequest::ThreadQueueAdd {
                 request_id,
                 params: ThreadQueueAddParams {
+                    responsesapi_client_metadata: None,
                     thread_id,
                     input,
                     client_user_message_id: client_id,

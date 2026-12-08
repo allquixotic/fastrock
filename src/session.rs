@@ -144,6 +144,7 @@ pub(crate) fn items_page(
     ClientRequest::ThreadItemsList {
         request_id,
         params: ThreadItemsListParams {
+            defer_output: None,
             thread_id: thread_id.to_string(),
             turn_id: None,
             cursor: cursor.map(ThreadItemsListCursor::Opaque),

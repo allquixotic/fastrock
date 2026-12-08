@@ -122,3 +122,8 @@ ZIP through CI. Mac compile-only.
 selection across conversations and text inputs. Verify on games under the
 existing memory guards. Release the signed Windows x64 ZIP through CI.
 Mac compile-only.
+
+2026-12-08: user authorizes stable Fastrock 0.5.10 with the latest released
+Goose, updated direct Cargo dependencies and the latest Rust nightly. Verify
+on games with memory guards. Publish the signed Windows x64 ZIP through CI.
+Mac compile-only.

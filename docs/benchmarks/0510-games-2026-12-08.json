@@ -1,0 +1,336 @@
+{
+  "version": "0.5.10",
+  "result": "PASS",
+  "verified_at": "2026-12-08T17:55:57.619880+00:00",
+  "baseline_version": "0.3.4",
+  "baseline": {
+    "binary_sha256": "dd0b29630e62ade319575c48c7417013a356e79d3aff2ca350b5cae62526b7a9",
+    "seed_sha256": "ee8c135251d7f1841ac1232d21b4acb8c85efc266352b00941f3ad2051b14c84",
+    "host": "GAMES",
+    "os": "Windows-11-10.0.26100-SP0",
+    "backend": "external Goose 1.57.0",
+    "hard_cap_bytes": 32000000000,
+    "attempts": [
+      {
+        "divisor": 1,
+        "stored_conversations": 1000,
+        "history_messages": 10000,
+        "concurrent_streams": 8,
+        "phases": {
+          "seed": {
+            "cap_bytes": 1202526208,
+            "peak_app_bytes": 107089920,
+            "peak_tree_commit_bytes": 102023168
+          },
+          "app": {
+            "cap_bytes": 1104320512,
+            "peak_app_bytes": 205832192,
+            "peak_tree_commit_bytes": 244817920
+          }
+        },
+        "result": "PASS",
+        "peak_concurrent_streams": 8,
+        "history_open_observed_ms": 1205.7,
+        "switch_dispatch_ms": [
+          0.9,
+          1.2,
+          0.6,
+          0.9,
+          1.0
+        ],
+        "frame": {
+          "p50_ms": 8.176,
+          "p95_ms": 11.245,
+          "p99_ms": 14.925
+        },
+        "render": {
+          "p50_ms": 6.627,
+          "p95_ms": 8.123,
+          "p99_ms": 9.427
+        },
+        "event_loop": {
+          "p50_ms": 16.899,
+          "p95_ms": 28.519,
+          "p99_ms": 34.268
+        },
+        "history_export_messages": 10000,
+        "current_summaries_preserved": true
+      }
+    ],
+    "goose_sha256": "89d5849587586765fa335f664fac0a9ed0e466d0f3717dd609ca04ebdffa64e2"
+  },
+  "candidate": {
+    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "seed_sha256": "ee8c135251d7f1841ac1232d21b4acb8c85efc266352b00941f3ad2051b14c84",
+    "host": "GAMES",
+    "os": "Windows-11-10.0.26100-SP0",
+    "backend": "embedded Goose",
+    "hard_cap_bytes": 32000000000,
+    "attempts": [
+      {
+        "divisor": 1,
+        "stored_conversations": 1000,
+        "history_messages": 10000,
+        "concurrent_streams": 8,
+        "phases": {
+          "seed": {
+            "cap_bytes": 811497472,
+            "peak_app_bytes": 109010944,
+            "peak_tree_commit_bytes": 104030208
+          },
+          "app": {
+            "cap_bytes": 1038731264,
+            "peak_app_bytes": 251478016,
+            "peak_tree_commit_bytes": 203304960
+          }
+        },
+        "result": "PASS",
+        "peak_concurrent_streams": 8,
+        "history_open_observed_ms": 200.7,
+        "switch_dispatch_ms": [
+          0.2,
+          0.4,
+          0.3,
+          0.3,
+          0.3
+        ],
+        "frame": {
+          "p50_ms": 5.063,
+          "p95_ms": 9.795,
+          "p99_ms": 11.18
+        },
+        "render": {
+          "p50_ms": 3.606,
+          "p95_ms": 7.818,
+          "p99_ms": 8.472
+        },
+        "event_loop": {
+          "p50_ms": 17.077,
+          "p95_ms": 18.364,
+          "p99_ms": 21.675
+        },
+        "history_export_messages": 10000,
+        "current_summaries_preserved": true,
+        "history_navigation": {
+          "first": {
+            "browsing": true,
+            "loading": false,
+            "start": 0,
+            "end": 100,
+            "total": 10000,
+            "activity": false,
+            "fetch_ms": 5.340400000000001,
+            "rows": 100,
+            "bytes": 285990
+          },
+          "middle": {
+            "browsing": true,
+            "loading": false,
+            "start": 5000,
+            "end": 5100,
+            "total": 10000,
+            "activity": false,
+            "fetch_ms": 5.474900000000001,
+            "rows": 100,
+            "bytes": 292500
+          },
+          "last": {
+            "browsing": true,
+            "loading": false,
+            "start": 9900,
+            "end": 10000,
+            "total": 10000,
+            "activity": false,
+            "fetch_ms": 10.2059,
+            "rows": 100,
+            "bytes": 292569
+          },
+          "middle_frame": {
+            "p50_ms": 4.925,
+            "p95_ms": 7.339,
+            "p99_ms": 9.463
+          }
+        }
+      }
+    ]
+  },
+  "native": {
+    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "result": "PASS",
+    "cases": [
+      {
+        "name": "goose",
+        "result": "PASS",
+        "error": null,
+        "seconds": 4.02,
+        "peak_tree_bytes": 160161792
+      },
+      {
+        "name": "model-options",
+        "result": "PASS",
+        "error": null,
+        "seconds": 12.84,
+        "peak_tree_bytes": 91238400
+      },
+      {
+        "name": "capabilities",
+        "result": "PASS",
+        "error": null,
+        "seconds": 34.09,
+        "peak_tree_bytes": 160980992
+      },
+      {
+        "name": "compaction",
+        "result": "PASS",
+        "error": null,
+        "seconds": 10.43,
+        "peak_tree_bytes": 163151872
+      },
+      {
+        "name": "selection",
+        "result": "PASS",
+        "error": null,
+        "seconds": 36.1,
+        "peak_tree_bytes": 162254848
+      },
+      {
+        "name": "accessibility",
+        "result": "PASS",
+        "error": null,
+        "seconds": 23.66,
+        "peak_tree_bytes": 179879936
+      },
+      {
+        "name": "context",
+        "result": "PASS",
+        "error": null,
+        "seconds": 8.23,
+        "peak_tree_bytes": 127844352
+      }
+    ]
+  },
+  "selection": {
+    "result": "PASS",
+    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "backend": "embedded-goose",
+    "peak_process_bytes": 161566720,
+    "scale": 1,
+    "clipboard_cases": [
+      "rich-gutter",
+      "rich-reverse",
+      "rich-keyboard",
+      "rich-menu",
+      "rich-unicode",
+      "link-drag",
+      "user-gutter",
+      "user-glyph",
+      "user-keyboard",
+      "user-menu",
+      "code-gutter",
+      "code-second-line",
+      "code-glyph",
+      "tool-arguments",
+      "tool-result",
+      "tool-menu",
+      "tool-cross-chunk"
+    ],
+    "native_menus": [
+      [
+        "Copy",
+        "Select All",
+        "Copy Message as Markdown",
+        "Copy Paragraph",
+        "View Message as Text",
+        "",
+        "Quote in Reply",
+        "Send to Tab\u2026"
+      ],
+      [
+        "Copy",
+        "Select All",
+        "",
+        "Copy Message",
+        "View Message as Text",
+        "Quote in Reply",
+        "Send to Tab\u2026"
+      ],
+      [
+        "Copy",
+        "Select All",
+        "Copy All",
+        "View as Text"
+      ]
+    ],
+    "complete_tool_copy": true,
+    "cross_virtual_row_selection": true,
+    "selection_contrast_pixels": {
+      "dark-composer.png": {
+        "fill": 1903,
+        "light_glyphs": 53
+      },
+      "light-rich-transcript.png": {
+        "fill": 1759,
+        "light_glyphs": 189
+      },
+      "light-text-edit.png": {
+        "fill": 1935,
+        "light_glyphs": 66
+      },
+      "light-file-viewer.png": {
+        "fill": 2379,
+        "light_glyphs": 98
+      },
+      "dark-line-edit.png": {
+        "fill": 1202,
+        "light_glyphs": 38
+      },
+      "dark-plain-transcript.png": {
+        "fill": 1808,
+        "light_glyphs": 52
+      },
+      "light-plain-transcript.png": {
+        "fill": 1808,
+        "light_glyphs": 48
+      },
+      "dark-file-viewer.png": {
+        "fill": 2379,
+        "light_glyphs": 112
+      },
+      "light-composer.png": {
+        "fill": 1903,
+        "light_glyphs": 53
+      },
+      "light-line-edit.png": {
+        "fill": 1202,
+        "light_glyphs": 38
+      },
+      "dark-rich-transcript.png": {
+        "fill": 1759,
+        "light_glyphs": 204
+      },
+      "dark-text-edit.png": {
+        "fill": 1935,
+        "light_glyphs": 66
+      }
+    }
+  },
+  "accessibility": {
+    "result": "PASS",
+    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "peak_process_bytes": 108625920,
+    "state_changes": 40,
+    "focus_targets": 22,
+    "focuses": 326,
+    "queries": 326,
+    "max_nodes": 75
+  },
+  "windows_rust_tests": {
+    "app": 831,
+    "workspace": 47
+  },
+  "windows_standalone_fixtures": [
+    "embedded_goose",
+    "store_startup"
+  ],
+  "inference": "Local fixtures"
+}
