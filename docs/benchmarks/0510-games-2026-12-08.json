@@ -1,7 +1,7 @@
 {
   "version": "0.5.10",
   "result": "PASS",
-  "verified_at": "2026-12-08T17:55:57.619880+00:00",
+  "verified_at": "2026-12-08T18:31:48.305809+00:00",
   "baseline_version": "0.3.4",
   "baseline": {
     "binary_sha256": "dd0b29630e62ade319575c48c7417013a356e79d3aff2ca350b5cae62526b7a9",
@@ -60,7 +60,7 @@
     "goose_sha256": "89d5849587586765fa335f664fac0a9ed0e466d0f3717dd609ca04ebdffa64e2"
   },
   "candidate": {
-    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "binary_sha256": "ba0011eeb24c7079449e059b6806754eaea31e790895d21f524482a90b470db1",
     "seed_sha256": "ee8c135251d7f1841ac1232d21b4acb8c85efc266352b00941f3ad2051b14c84",
     "host": "GAMES",
     "os": "Windows-11-10.0.26100-SP0",
@@ -74,40 +74,40 @@
         "concurrent_streams": 8,
         "phases": {
           "seed": {
-            "cap_bytes": 811497472,
-            "peak_app_bytes": 109010944,
-            "peak_tree_commit_bytes": 104030208
+            "cap_bytes": 760952832,
+            "peak_app_bytes": 107184128,
+            "peak_tree_commit_bytes": 102227968
           },
           "app": {
-            "cap_bytes": 1038731264,
-            "peak_app_bytes": 251478016,
-            "peak_tree_commit_bytes": 203304960
+            "cap_bytes": 815220736,
+            "peak_app_bytes": 249290752,
+            "peak_tree_commit_bytes": 203419648
           }
         },
         "result": "PASS",
         "peak_concurrent_streams": 8,
-        "history_open_observed_ms": 200.7,
+        "history_open_observed_ms": 203.0,
         "switch_dispatch_ms": [
-          0.2,
+          0.3,
+          0.3,
           0.4,
           0.3,
-          0.3,
-          0.3
+          0.5
         ],
         "frame": {
-          "p50_ms": 5.063,
-          "p95_ms": 9.795,
-          "p99_ms": 11.18
+          "p50_ms": 5.522,
+          "p95_ms": 10.084,
+          "p99_ms": 12.324
         },
         "render": {
-          "p50_ms": 3.606,
-          "p95_ms": 7.818,
-          "p99_ms": 8.472
+          "p50_ms": 3.769,
+          "p95_ms": 8.024,
+          "p99_ms": 9.03
         },
         "event_loop": {
-          "p50_ms": 17.077,
-          "p95_ms": 18.364,
-          "p99_ms": 21.675
+          "p50_ms": 17.082,
+          "p95_ms": 18.547,
+          "p99_ms": 20.569
         },
         "history_export_messages": 10000,
         "current_summaries_preserved": true,
@@ -119,7 +119,7 @@
             "end": 100,
             "total": 10000,
             "activity": false,
-            "fetch_ms": 5.340400000000001,
+            "fetch_ms": 7.4952,
             "rows": 100,
             "bytes": 285990
           },
@@ -130,7 +130,7 @@
             "end": 5100,
             "total": 10000,
             "activity": false,
-            "fetch_ms": 5.474900000000001,
+            "fetch_ms": 7.3037,
             "rows": 100,
             "bytes": 292500
           },
@@ -141,79 +141,100 @@
             "end": 10000,
             "total": 10000,
             "activity": false,
-            "fetch_ms": 10.2059,
+            "fetch_ms": 6.0895,
             "rows": 100,
             "bytes": 292569
           },
           "middle_frame": {
-            "p50_ms": 4.925,
-            "p95_ms": 7.339,
-            "p99_ms": 9.463
+            "p50_ms": 5.696,
+            "p95_ms": 8.514,
+            "p99_ms": 10.79
           }
         }
       }
     ]
   },
   "native": {
-    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "binary_sha256": "ba0011eeb24c7079449e059b6806754eaea31e790895d21f524482a90b470db1",
     "result": "PASS",
     "cases": [
       {
         "name": "goose",
         "result": "PASS",
         "error": null,
-        "seconds": 4.02,
-        "peak_tree_bytes": 160161792
+        "seconds": 5.02,
+        "peak_tree_bytes": 160165888
       },
       {
         "name": "model-options",
         "result": "PASS",
         "error": null,
-        "seconds": 12.84,
-        "peak_tree_bytes": 91238400
+        "seconds": 13.25,
+        "peak_tree_bytes": 160382976
       },
       {
         "name": "capabilities",
         "result": "PASS",
         "error": null,
-        "seconds": 34.09,
-        "peak_tree_bytes": 160980992
+        "seconds": 34.29,
+        "peak_tree_bytes": 160886784
       },
       {
         "name": "compaction",
         "result": "PASS",
         "error": null,
-        "seconds": 10.43,
-        "peak_tree_bytes": 163151872
+        "seconds": 10.23,
+        "peak_tree_bytes": 129937408
+      },
+      {
+        "name": "sidebar-policy",
+        "result": "PASS",
+        "error": null,
+        "seconds": 21.66,
+        "peak_tree_bytes": 160600064
+      },
+      {
+        "name": "relaunch",
+        "result": "PASS",
+        "error": null,
+        "seconds": 24.67,
+        "peak_tree_bytes": 160755712
       },
       {
         "name": "selection",
         "result": "PASS",
         "error": null,
-        "seconds": 36.1,
-        "peak_tree_bytes": 162254848
+        "seconds": 36.09,
+        "peak_tree_bytes": 162267136
       },
       {
         "name": "accessibility",
         "result": "PASS",
         "error": null,
-        "seconds": 23.66,
-        "peak_tree_bytes": 179879936
+        "seconds": 23.86,
+        "peak_tree_bytes": 180588544
       },
       {
         "name": "context",
         "result": "PASS",
         "error": null,
-        "seconds": 8.23,
-        "peak_tree_bytes": 127844352
+        "seconds": 8.43,
+        "peak_tree_bytes": 160768000
+      },
+      {
+        "name": "summary",
+        "result": "PASS",
+        "error": null,
+        "seconds": 35.49,
+        "peak_tree_bytes": 164519936
       }
     ]
   },
   "selection": {
     "result": "PASS",
-    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
+    "binary_sha256": "ba0011eeb24c7079449e059b6806754eaea31e790895d21f524482a90b470db1",
     "backend": "embedded-goose",
-    "peak_process_bytes": 161566720,
+    "peak_process_bytes": 157540352,
     "scale": 1,
     "clipboard_cases": [
       "rich-gutter",
@@ -316,12 +337,12 @@
   },
   "accessibility": {
     "result": "PASS",
-    "binary_sha256": "6fbb384ca349bb98b545626832864ca9eeab785da746e082797ae8766e560fc0",
-    "peak_process_bytes": 108625920,
+    "binary_sha256": "ba0011eeb24c7079449e059b6806754eaea31e790895d21f524482a90b470db1",
+    "peak_process_bytes": 107986944,
     "state_changes": 40,
     "focus_targets": 22,
-    "focuses": 326,
-    "queries": 326,
+    "focuses": 325,
+    "queries": 325,
     "max_nodes": 75
   },
   "windows_rust_tests": {

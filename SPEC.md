@@ -394,7 +394,7 @@ T89|x|Release 0.5.6 with unmodified Goose 1.60.2 and model-specific GPT-6.2 work
 T90|x|Preserve pasted images through ordinary prompts, slash skills, queues and steers. Generated Windows clipboard and provider fixtures passed. Reject declared text-only models before sending|V119,V39,I.goose,I.distribution
 T91|x|Embed unmodified Goose 1.61.0 at 043d1be. Native model options, tools, hooks, context, saved sessions and clipboard passed on games. Guarded 1,000/eight/10,000 comparison passed against 0.3.4. docs/benchmarks/058-games-2026-11-25.json|V39,V45,V119,I.goose,I.distribution
 T92|x|High-contrast selection in both themes across transcript, editors, file viewer and terminal. Games passed all 12 rendered contrast checks and the guarded 1,000/eight/10,000 comparison with 0.3.4. docs/benchmarks/059-games-2026-11-25.json|V37,V45,V120,I.distribution
-T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, seven native cases and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
+T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, ten native cases including close-to-tray and relaunch, and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
 
 0.5.9 release acceptance: CI 45721108874 attempt 3 compiled macOS and passed 878 Windows Rust tests, 44 signed native cases, migration, catalog and scroll. Verified public ZIP digest, Authenticode publisher and timestamp, online and bundled attestations, and 12 native contrast captures on the downloaded binary. docs/benchmarks/059-release-ci-2026-11-26.json.
 
@@ -1033,3 +1033,5 @@ B329|2026-11-25|The color fixture searched for the forwarding editor before the 
 B330|2026-12-08|Windows UI Automation during settings replacement reached item index 93 in a one-item tree. The adapter decoded old node IDs against recycled component slots|V103; retain weak references to published items and allocate distinct node IDs across component lifetimes
 
 B331|2026-12-08|Nightly Cargo test replaced the shared target/debug Windows executable after release-profile compilation. Existing CI copied it after both builds|V25,V46; stage Windows executable and matching official PDB before test builds
+B332|2026-12-08|Slint 1.19 registers the tray icon on a hidden top-level HWND and retries when the shell returns. Old HWND_MESSAGE probe prevented close to tray|V94; check the current process's Slint HWND and its registered shell icon before hiding the last window
+B333|2026-12-08|Sidebar policy fixture used pre-upgrade pixel positions; changed font metrics placed clicks above controls at 125% DPI|V68; click the native controls alongside measured preference rows

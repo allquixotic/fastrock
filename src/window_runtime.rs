@@ -465,19 +465,28 @@ mod tests {
     }
 }
 
-/// Slint 1.19.1 creates this message-only window only after the shell accepts
-/// its icon. Keep OS-specific implementation knowledge in this pinned bridge.
+/// Slint 1.19.1 keeps a hidden top-level window even when Explorer has no
+/// taskbar. Check the actual notification icon before hiding the last window.
 #[cfg(windows)]
 pub(crate) fn native_tray_registered() -> bool {
     use windows_sys::Win32::{
         System::Threading::GetCurrentProcessId,
-        UI::WindowsAndMessaging::{FindWindowExW, GetWindowThreadProcessId, HWND_MESSAGE},
+        UI::{
+            Shell::{NOTIFYICONIDENTIFIER, Shell_NotifyIconGetRect},
+            WindowsAndMessaging::{FindWindowExW, GetWindowThreadProcessId},
+        },
     };
     let class: Vec<u16> = "SlintSystemTrayWindow\0".encode_utf16().collect();
     let mut after = std::ptr::null_mut();
     loop {
-        let window =
-            unsafe { FindWindowExW(HWND_MESSAGE, after, class.as_ptr(), std::ptr::null()) };
+        let window = unsafe {
+            FindWindowExW(
+                std::ptr::null_mut(),
+                after,
+                class.as_ptr(),
+                std::ptr::null(),
+            )
+        };
         if window.is_null() {
             return false;
         }
@@ -486,7 +495,16 @@ pub(crate) fn native_tray_registered() -> bool {
             GetWindowThreadProcessId(window, &mut pid);
         }
         if pid == unsafe { GetCurrentProcessId() } {
-            return true;
+            // The pinned Slint Windows backend registers TRAY_UID (1) by HWND.
+            let icon = NOTIFYICONIDENTIFIER {
+                cbSize: std::mem::size_of::<NOTIFYICONIDENTIFIER>() as u32,
+                hWnd: window,
+                uID: 1,
+                ..Default::default()
+            };
+            if unsafe { Shell_NotifyIconGetRect(&icon, &mut Default::default()) } >= 0 {
+                return true;
+            }
         }
         after = window;
     }

@@ -256,7 +256,7 @@ user32.SetForegroundWindow.argtypes = [wintypes.HWND]
 def tray_window(pid):
     after = None
     while True:
-        hwnd = user32.FindWindowExW(wintypes.HWND(-3), after, 'SlintSystemTrayWindow', None)
+        hwnd = user32.FindWindowExW(None, after, 'SlintSystemTrayWindow', None)
         if not hwnd:
             return None
         owner = wintypes.DWORD()

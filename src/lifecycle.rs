@@ -14,7 +14,7 @@ pub(crate) fn start(backend: &Backend) -> Result<(), slint::PlatformError> {
         let icon = crate::app::decode_icon(crate::app::APP_ICON_PNG, 32);
         ui_thread::post_for(ui_thread::MAIN, move |app| {
             if let Some(icon) = icon {
-                // Slint 1.18 creates the native handle on the first event-loop
+                // Slint creates the native handle on the first event-loop
                 // evaluation. Construct only once the initial icon is ready.
                 match FastrockTray::new() {
                     Ok(tray) => {

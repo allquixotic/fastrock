@@ -15,6 +15,14 @@ def dump(name):return [{'sidebar':['dump',str(out/(name+'.json'))]},{'wait':200}
 def read(name):return json.loads((out/(name+'.json')).read_text(encoding='utf-8'))
 def policy(key,value):return [{'sidebar':['policy',key,str(value)]},{'wait':700}]
 def click(x,y):return [{'pointer':['press',x,y]},{'pointer':['release',x,y]},{'wait':700}]
+def click_preference(geometry, title, last_line):
+ # PrefRow centers the control to the right of its title/description column.
+ # Measure that column in logical coordinates at the current font size and DPI.
+ first, = (item for item in geometry if item['text'] == title)
+ last, = (item for item in geometry if item['text'] == last_line)
+ x = first['x'] + first['width'] + 24
+ y = (first['y'] + last['y'] + last['height']) / 2
+ return click(x,y)
 def action(id,name):return [{'sidebar':['thread',id,name]},{'wait':700}]
 def run(name,steps):
  script=out/(name+'-steps.json');script.write_text(json.dumps(steps),encoding='utf-8')
@@ -23,12 +31,16 @@ def run(name,steps):
   return ProcessGuard(process,timeout=150).wait()
 def row(state,id):return next(r for r in state['rows'] if r['id']==id)
 try:
- peak=run('create',[{'wait_ready':30000},{'resize':[1440,1100]},{'open_folder':str(repo)},{'wait':900},{'wait_idle':30000},{'send':'Sidebar preference chat'},{'wait':300},{'wait_idle':30000},{'wait_summaries':30000},*dump('created'),{'quit':True}])
+ peak=run('create',[{'wait_ready':30000},{'resize':[1440,1100]},{'open_folder':str(repo)},{'wait':900},{'wait_idle':30000},{'send':'Sidebar preference chat'},{'wait':300},{'wait_idle':30000},{'wait_summaries':30000},*dump('created'),{'open_settings':'appearance'},{'wait':600},
+  {'settings':['goose-setup','dump',str(out/'layout.json')]},{'wait':250},{'quit':True}])
  created=read('created');id=created['navigation']['openChats'][0]['id']
  assert created['groupProjects'] and created['workingSection'] and created['autoSettleDays']==3,created
+ geometry=read('layout')['controlGeometry']
  peak=max(peak,run('configure',[{'wait_ready':30000},{'wait':1200},{'resize':[1440,1100]},
   {'open_settings':'appearance'},{'wait':600},{'snapshot':str(out/'settings.png')},
-  *click(1340,192),*dump('flat'),*click(1340,254),*click(1268,330),{'key':'ctrl+a'},{'key':'7'},{'key':'return'},{'wait':700},*action(id,'auto-settle-off'),*dump('configured'),
+  *click_preference(geometry,'Group conversations by repository','Show repository folders inside each sidebar section.'),*dump('flat'),
+  *click_preference(geometry,'Working section','Keep running conversations in a separate section until they need you.'),
+  *click_preference(geometry,'Auto-settle after days','Each conversation can opt out using its sidebar menu.'),{'key':'ctrl+a'},{'key':'7'},{'key':'return'},{'wait':700},*action(id,'auto-settle-off'),*dump('configured'),
   {'resume':id},{'wait':400},{'wait':400},{'send':'hold sidebar policy fixture'},{'wait':1000},*dump('running-flat'),
   *policy('working-section',1),*dump('running-grouped'),{'shortcut':'escape'},{'wait_idle':15000},{'wait':700},
   *policy('auto-settle-days',366),*dump('invalid'),*policy('auto-settle-days',7),*policy('working-section',0),{'quit':True}]))
