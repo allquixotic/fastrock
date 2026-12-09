@@ -1,3 +1,7 @@
+# Fastrock 0.5.11 release candidate
+
+Right-click a link in a conversation and choose **Copy Link** to copy its destination. This works for wrapped web links, file references with line numbers, and links in tables.
+
 # Fastrock 0.5.10 stable
 
 Fastrock embeds Goose 1.62.0 and uses Slint 1.19.1 for the native interface. The Windows x64 build uses Rust nightly-2026-12-08. All 61 direct registry crates resolve to their latest stable versions as of December 8. The Codex protocol and support crates use 0.170.0. Later releases through 0.174.0 require an older image decoder than Slint accepts. [Dependency versions and source revisions](benchmarks/0510-dependencies-2026-12-08.json)

@@ -5189,7 +5189,7 @@ dependencies = [
 
 [[package]]
 name = "fastrock"
-version = "0.5.10"
+version = "0.5.11"
 dependencies = [
  "accesskit",
  "accesskit_consumer",

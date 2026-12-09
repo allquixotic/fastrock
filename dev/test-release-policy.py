@@ -41,7 +41,9 @@ class ReleasePolicy(unittest.TestCase):
         assert_publishable('0.5.8', goose)
         selection = goose + '\nT92|x|selection contrast'
         assert_publishable('0.5.9', selection)
-        assert_publishable('0.5.10', selection + '\nT93|x|dependency refresh')
+        dependencies = selection + '\nT93|x|dependency refresh'
+        assert_publishable('0.5.10', dependencies)
+        assert_publishable('0.5.11', dependencies + '\nT94|x|Copy Link')
         for version, spec in [('0.4.0-alpha.4', complete), ('0.4.0-beta.1', complete),
                               ('0.4.0', live_pending), ('0.4.0-rc.1', ''),
                               ('0.4.0-rc.1', complete.replace('T39|x|', 'T39|~|')),
@@ -58,6 +60,8 @@ class ReleasePolicy(unittest.TestCase):
                               ('0.5.4', complete + '\nT86|x|Foundry acceptance\nT87|~|Bedrock acceptance'),
                               ('0.5.8', images),
                               ('0.5.8', images + '\nT91|~|Goose 1.61.0'),
+                              ('0.5.11', dependencies),
+                              ('0.5.11', dependencies + '\nT94|~|Copy Link'),
                               ('0.5.10', selection),
                               ('0.5.10', selection + '\nT93|~|dependency refresh'),
                               ('0.5.9', goose),
@@ -85,7 +89,7 @@ class ReleasePolicy(unittest.TestCase):
         self.assertEqual(build_plan('0.3.2')['rendering_dependencies']['parley'], {'opt-level': 2})
         self.assertEqual(build_plan('0.3.3')['lto'], 'off')
         self.assertEqual(build_plan('0.3.4')['lto'], 'off')
-        for version in ('0.4.0-alpha.1', '0.4.0-beta.2', '0.4.0-rc.1', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.5.0', '0.5.1', '0.5.2', '0.5.3', '0.5.4', '0.5.5', '0.5.6', '0.5.7', '0.5.8', '0.5.9', '0.5.10'):
+        for version in ('0.4.0-alpha.1', '0.4.0-beta.2', '0.4.0-rc.1', '0.4.0', '0.4.1', '0.4.2', '0.4.3', '0.5.0', '0.5.1', '0.5.2', '0.5.3', '0.5.4', '0.5.5', '0.5.6', '0.5.7', '0.5.8', '0.5.9', '0.5.10', '0.5.11'):
             plan = build_plan(version)
             self.assertEqual(plan['opt_level'], 2)
             self.assertEqual(plan['lto'], 'off')
@@ -176,6 +180,7 @@ class ReleasePolicy(unittest.TestCase):
         self.assertIn('0.5.8', versions)
         self.assertIn('0.5.9', versions)
         self.assertIn('0.5.10', versions)
+        self.assertIn('0.5.11', versions)
         workflow = (ROOT / '.github/workflows/release.yml').read_text()
         condition = re.search(r'^  macos:\n    if: "([^"]*)"', workflow, re.MULTILINE).group(1)
         for version in versions:

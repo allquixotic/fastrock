@@ -332,7 +332,7 @@ component LinkInteraction inherits Rectangle {
                     activated => { TranscriptState.block-action(root.row-id, "view-text"); }
                 }
                 if root.menu-link != "": MenuItem {
-                    title: "Copy link";
+                    title: "Copy Link";
                     activated => { TranscriptState.link-action(root.menu-link, "copy"); }
                 }
                 if root.menu-link != "": MenuItem {
@@ -366,48 +366,50 @@ component LinkInteraction inherits Rectangle {
                     activated => { TranscriptState.block-action(root.row-id, "forward"); }
                 }
             }
-            touch := TouchArea {
-                mouse-cursor: root.link != "" ? pointer : root.selectable ? text : default;
-                changed has-hover => {
-                    if self.has-hover { root.restart-hover(); } else {
-                        root.hide-tooltip(); root.link = ""; root.hover-point-valid = false;
-                    }
+        }
+        // Handle the press above the menu so its native popup reads the
+        // destination under this click, including when there was no hover.
+        touch := TouchArea {
+            mouse-cursor: root.link != "" ? pointer : root.selectable ? text : default;
+            changed has-hover => {
+                if self.has-hover { root.restart-hover(); } else {
+                    root.hide-tooltip(); root.link = ""; root.hover-point-valid = false;
                 }
-                clicked => { root.hide-tooltip(); root.update-link(); if !root.selection-dragged { root.clicked(); } }
-                pointer-event(event) => {
-                    if event.button == PointerEventButton.left && event.kind == PointerEventKind.down && root.selectable {
-                        root.selection-origin = { x: self.mouse-x, y: self.mouse-y };
-                        root.selection-dragged = false;
-                        selection-focus.focus();
-                        TranscriptState.selection-pointer((self.absolute-position.x + self.mouse-x) / 1px, (self.absolute-position.y + self.mouse-y) / 1px, true, false);
-                    }
-                    if event.kind == PointerEventKind.move {
-                        if root.selectable && self.pressed {
-                            root.selection-dragged = root.selection-dragged || abs(self.mouse-x - root.selection-origin.x) > 1px || abs(self.mouse-y - root.selection-origin.y) > 1px;
-                            TranscriptState.follow-tail = false;
-                            TranscriptState.selection-pointer((self.absolute-position.x + self.mouse-x) / 1px, (self.absolute-position.y + self.mouse-y) / 1px, false, false);
-                        }
-                        // `moved` only fires while dragging. Pointer events also
-                        // cover normal hover; ignore synthetic unchanged positions.
-                        if !self.pressed && (!root.hover-point-valid || self.mouse-x != root.hover-point.x || self.mouse-y != root.hover-point.y) {
-                            root.restart-hover();
-                        }
-                    } else {
-                        root.hide-tooltip();
-                        if event.button == PointerEventButton.right && event.kind == PointerEventKind.down {
-                            root.update-link();
-                            root.menu-link = root.link;
-                            if root.message || root.menu-link != "" || root.selectable {
-                                menu.show({ x: self.mouse-x, y: self.mouse-y });
-                            }
-                        }
-                    }
+            }
+            clicked => { root.hide-tooltip(); root.update-link(); if !root.selection-dragged { root.clicked(); } }
+            pointer-event(event) => {
+                if event.button == PointerEventButton.left && event.kind == PointerEventKind.down && root.selectable {
+                    root.selection-origin = { x: self.mouse-x, y: self.mouse-y };
+                    root.selection-dragged = false;
+                    selection-focus.focus();
+                    TranscriptState.selection-pointer((self.absolute-position.x + self.mouse-x) / 1px, (self.absolute-position.y + self.mouse-y) / 1px, true, false);
                 }
-                scroll-event(event) => {
+                if event.kind == PointerEventKind.move {
+                    if root.selectable && self.pressed {
+                        root.selection-dragged = root.selection-dragged || abs(self.mouse-x - root.selection-origin.x) > 1px || abs(self.mouse-y - root.selection-origin.y) > 1px;
+                        TranscriptState.follow-tail = false;
+                        TranscriptState.selection-pointer((self.absolute-position.x + self.mouse-x) / 1px, (self.absolute-position.y + self.mouse-y) / 1px, false, false);
+                    }
+                    // `moved` only fires while dragging. Pointer events also
+                    // cover normal hover; ignore synthetic unchanged positions.
+                    if !self.pressed && (!root.hover-point-valid || self.mouse-x != root.hover-point.x || self.mouse-y != root.hover-point.y) {
+                        root.restart-hover();
+                    }
+                } else {
                     root.hide-tooltip();
-                    if event.delta-y > 0px { TranscriptState.follow-tail = false; }
-                    reject
+                    if event.button == PointerEventButton.right && event.kind == PointerEventKind.down {
+                        root.update-link();
+                        root.menu-link = root.link;
+                        if root.message || root.menu-link != "" || root.selectable {
+                            menu.show({ x: self.mouse-x, y: self.mouse-y });
+                        }
+                    }
                 }
+            }
+            scroll-event(event) => {
+                root.hide-tooltip();
+                if event.delta-y > 0px { TranscriptState.follow-tail = false; }
+                reject
             }
         }
     }

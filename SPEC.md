@@ -41,6 +41,7 @@ Broader GUI contract: repository `GUI.md`.
 - Games benchmark: 1,000 stored conversations, eight active streams, 10,000-message conversation; compare 0.3.x memory/scroll/switch latency. Stop fixture process at 32,000,000,000 bytes, reduce workload tenfold; low host/guest headroom also stops tests. Never risk host OOM.
 
 - 2026-12-08 authorization: 0.5.10, unmodified latest released Goose, refresh direct Cargo dependencies, pin newest Rust nightly. Windows guarded acceptance and signed x64 ZIP through CI. Mac compile only.
+- 2026-12-09 authorization: release 0.5.11 for transcript Copy Link. Signed Windows x64 ZIP; guarded games benchmark; macOS compile only.
 
 ## §I INTERFACES
 - I.scroll: wheel, scrollbar, Jump to latest in conversation pane.
@@ -81,7 +82,7 @@ R11: AWS announced GPT-6.2 Sol and Astra GA on 2026-11-17 and documents Astra Ul
 V1–V14 retain the imported upstream behavior/history. V10 describes its historical signed distributions; current Fastrock prereleases follow V15/V22.
 V1: Upward user scroll ! detach tail-following before virtual row measurement; small idle scroll ! persist; automatic height/offset adjustment ! preserve live tail following.
 V2: Lost Windows surface pixels ! repaint next frame without resize; idle ! schedule no polling frames.
-V3: Link hit ! match shaped glyph and clipping; wrapped web/file links ! retain exact destination.
+V3: Link hit ! match shaped glyph and clipping; wrapped web/file links ! retain exact destination. Right press ! capture destination before native popup, independent of hover. Verify menu presence, activation and clipboard on Windows; plain text ! clear previous link.
 V4: Copy/tooltip ! preserve file line and resolve relative path; browser action ! encode file URL.
 
 V5: Speed choices and actual request tiers ! follow provider catalog and feature requirements; Standard ! send explicit default; model switch ! reset unsupported tier; resume/fork ! preserve reported tier.
@@ -395,6 +396,7 @@ T90|x|Preserve pasted images through ordinary prompts, slash skills, queues and 
 T91|x|Embed unmodified Goose 1.61.0 at 043d1be. Native model options, tools, hooks, context, saved sessions and clipboard passed on games. Guarded 1,000/eight/10,000 comparison passed against 0.3.4. docs/benchmarks/058-games-2026-11-25.json|V39,V45,V119,I.goose,I.distribution
 T92|x|High-contrast selection in both themes across transcript, editors, file viewer and terminal. Games passed all 12 rendered contrast checks and the guarded 1,000/eight/10,000 comparison with 0.3.4. docs/benchmarks/059-games-2026-11-25.json|V37,V45,V120,I.distribution
 T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, all 44 native cases including close-to-tray and relaunch, and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
+T94|~|Restore native Copy Link for conversation URLs and file references; verify actual Windows menu and clipboard|V3,V4,V37,V45,I.links
 
 0.5.10 release acceptance: CI 48131311218 compiled macOS, passed 878 Windows Rust tests, 44 native signed-executable cases, migration, catalog and scroll. Public ZIP checksum, Authenticode publisher and timestamp, both attestations and 12 downloaded contrast checks passed. docs/benchmarks/0510-release-ci-2026-12-08.json.
 
@@ -1037,3 +1039,4 @@ B330|2026-12-08|Windows UI Automation during settings replacement reached item i
 B331|2026-12-08|Nightly Cargo test replaced the shared target/debug Windows executable after release-profile compilation. Existing CI copied it after both builds|V25,V46; stage Windows executable and matching official PDB before test builds
 B332|2026-12-08|Slint 1.19 registers the tray icon on a hidden top-level HWND and retries when the shell returns. Old HWND_MESSAGE probe prevented close to tray|V94; check the current process's Slint HWND and its registered shell icon before hiding the last window
 B333|2026-12-08|Sidebar policy fixture used pre-upgrade pixel positions; changed font metrics placed clicks above controls at 125% DPI|V68; click the native controls alongside measured preference rows
+B334|2026-12-09|Slint 1.19 ContextMenuArea intercepts right presses before its child TouchArea captures the clicked link; menu opens without link actions|V3,V4; resolve the press in the foreground TouchArea before explicitly opening the native menu

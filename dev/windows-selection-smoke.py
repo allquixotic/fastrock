@@ -1,9 +1,6 @@
 #!/usr/bin/env python3
 """V37/V120: Windows selection, clipboard, and rendered contrast in both themes."""
 import argparse
-import ast
-import ctypes
-from ctypes import wintypes
 import hashlib
 import json
 import os
@@ -11,8 +8,8 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
-import time
 from embedded_provider_fixture import ProviderFixture, ProcessGuard
+from windows_native_menu import drive_copy_menus
 
 assert sys.platform == 'win32', 'Run GUI checks on Windows, never Sean\'s Mac'
 root = Path(__file__).resolve().parents[1]
@@ -25,11 +22,6 @@ out = args.output.resolve()
 out.mkdir(parents=True, exist_ok=True)
 for folder in ('home', 'codex', 'project'):
     (out / folder).mkdir(exist_ok=True)
-
-# Reuse the existing native Win32 menu driver without executing its old backend fixture.
-source = ast.parse((root / 'dev/windows-purpose-selection-smoke.py').read_text())
-function = next(n for n in source.body if isinstance(n, ast.FunctionDef) and n.name == 'drive_copy_menus')
-exec(compile(ast.Module(body=[function], type_ignores=[]), '<native-menu-driver>', 'exec'))
 
 # Resize uses physical pixels. Keep the cross-row targets inside the viewport
 # at high DPI instead of accidentally testing offscreen virtual rows.

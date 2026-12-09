@@ -127,3 +127,7 @@ Mac compile-only.
 Goose, updated direct Cargo dependencies and the latest Rust nightly. Verify
 on games with memory guards. Publish the signed Windows x64 ZIP through CI.
 Mac compile-only.
+
+2026-12-09: user authorizes stable Fastrock 0.5.11 to restore Copy Link
+in conversation context menus. Verify on games and publish the signed Windows
+x64 ZIP through CI. Mac compile-only.

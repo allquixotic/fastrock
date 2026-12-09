@@ -426,6 +426,46 @@ mod tests {
         let hit = hit.expect("visible hyperlink glyph");
         let hit = slint::LogicalPosition::new(hit.x + 12.0, hit.y + 8.0);
         assert!(link_at(app.window(), hit.x, hit.y).is_some());
+        // A right press must populate the menu even before the first hover.
+        let button = slint::platform::PointerEventButton::Right;
+        app.window()
+            .dispatch_event(slint::platform::WindowEvent::PointerPressed {
+                position: hit,
+                button,
+            });
+        app.window()
+            .dispatch_event(slint::platform::WindowEvent::PointerReleased {
+                position: hit,
+                button,
+            });
+        slint::platform::update_timers_and_animations();
+        let inner = WindowInner::from_pub(app.window());
+        let popup = inner
+            .active_popups()
+            .last()
+            .expect("conversation context menu")
+            .component
+            .clone();
+        let copy_link = ItemRc::new_root(popup).visit_descendants(|item| {
+            use i_slint_core::items::{ComplexText, SimpleText};
+            let label = item
+                .downcast::<SimpleText>()
+                .map(|t| t.as_pin_ref().text())
+                .or_else(|| {
+                    item.downcast::<ComplexText>()
+                        .map(|t| t.as_pin_ref().text())
+                });
+            if label.as_deref() == Some("Copy Link") {
+                ControlFlow::Break(())
+            } else {
+                ControlFlow::Continue(())
+            }
+        });
+        assert!(
+            copy_link.is_some(),
+            "right-clicked glyph must offer Copy Link"
+        );
+        inner.close_all_popups();
         app.window()
             .dispatch_event(slint::platform::WindowEvent::PointerMoved { position: hit });
         slint::platform::update_timers_and_animations();
