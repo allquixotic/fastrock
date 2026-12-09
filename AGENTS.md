@@ -131,3 +131,4 @@ Mac compile-only.
 2026-12-09: user authorizes stable Fastrock 0.5.11 to restore Copy Link
 in conversation context menus. Verify on games and publish the signed Windows
 x64 ZIP through CI. Mac compile-only.
+For 0.5.11 the user waived further local checks and the games benchmark. Publish through the signed Windows release workflow.

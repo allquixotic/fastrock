@@ -44,7 +44,7 @@ available, without selecting a more expensive model.
 
 ## Releases
 
-[Fastrock **0.5.10**](https://github.com/allquixotic/fastrock/releases/tag/v0.5.10%2Bbuild.1)
+[Fastrock **0.5.10**](https://github.com/allquixotic/fastrock/releases/tag/v0.5.11)
 is distributed as a signed Windows x64 ZIP. Extract it and run `fastrock.exe`;
 no separate Goose or vwork installation is needed. Use **Quit** in an older
 version's tray menu before launching the new version. See

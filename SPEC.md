@@ -41,7 +41,7 @@ Broader GUI contract: repository `GUI.md`.
 - Games benchmark: 1,000 stored conversations, eight active streams, 10,000-message conversation; compare 0.3.x memory/scroll/switch latency. Stop fixture process at 32,000,000,000 bytes, reduce workload tenfold; low host/guest headroom also stops tests. Never risk host OOM.
 
 - 2026-12-08 authorization: 0.5.10, unmodified latest released Goose, refresh direct Cargo dependencies, pin newest Rust nightly. Windows guarded acceptance and signed x64 ZIP through CI. Mac compile only.
-- 2026-12-09 authorization: release 0.5.11 for transcript Copy Link. Signed Windows x64 ZIP; guarded games benchmark; macOS compile only.
+- 2026-12-09 authorization: release 0.5.11 for transcript Copy Link. Publish the signed Windows x64 ZIP through CI. The user waived remaining local verification for this release. macOS compile only.
 
 ## §I INTERFACES
 - I.scroll: wheel, scrollbar, Jump to latest in conversation pane.
@@ -398,7 +398,7 @@ T92|x|High-contrast selection in both themes across transcript, editors, file vi
 T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, all 44 native cases including close-to-tray and relaunch, and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
 T94|~|Restore native Copy Link for conversation URLs and file references; verify actual Windows menu and clipboard|V3,V4,V37,V45,I.links
 
-0.5.11 candidate verification on games reproduced the missing Copy Link item on 0.5.10 source. The same right-click test and all 878 Windows Rust tests passed on the fix. macOS compiled. The native clipboard check and guarded scale benchmark require a signed-in desktop. [Windows regression results](docs/benchmarks/0511-copy-link-2026-12-09.json)
+0.5.11 candidate verification on games reproduced the missing Copy Link item on 0.5.10 source. The same right-click test and all 878 Windows Rust tests passed on the fix. macOS compiled. The user waived the games desktop checks for this release. CI covers the native clipboard. [Windows regression results](docs/benchmarks/0511-copy-link-2026-12-09.json)
 
 0.5.10 release acceptance: CI 48131311218 compiled macOS, passed 878 Windows Rust tests, 44 native signed-executable cases, migration, catalog and scroll. Public ZIP checksum, Authenticode publisher and timestamp, both attestations and 12 downloaded contrast checks passed. docs/benchmarks/0510-release-ci-2026-12-08.json.
 
