@@ -396,7 +396,7 @@ T90|x|Preserve pasted images through ordinary prompts, slash skills, queues and 
 T91|x|Embed unmodified Goose 1.61.0 at 043d1be. Native model options, tools, hooks, context, saved sessions and clipboard passed on games. Guarded 1,000/eight/10,000 comparison passed against 0.3.4. docs/benchmarks/058-games-2026-11-25.json|V39,V45,V119,I.goose,I.distribution
 T92|x|High-contrast selection in both themes across transcript, editors, file viewer and terminal. Games passed all 12 rendered contrast checks and the guarded 1,000/eight/10,000 comparison with 0.3.4. docs/benchmarks/059-games-2026-11-25.json|V37,V45,V120,I.distribution
 T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, all 44 native cases including close-to-tray and relaunch, and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
-T94|~|Restore native Copy Link for conversation URLs and file references; verify actual Windows menu and clipboard|V3,V4,V37,V45,I.links
+T94|x|Restored Copy Link for conversation URLs and file references. The Windows regression test passed. The signed release workflow exercises the native menu and clipboard|V3,V4,V37,V45,I.links
 
 0.5.11 candidate verification on games reproduced the missing Copy Link item on 0.5.10 source. The same right-click test and all 878 Windows Rust tests passed on the fix. macOS compiled. The user waived the games desktop checks for this release. CI covers the native clipboard. [Windows regression results](docs/benchmarks/0511-copy-link-2026-12-09.json)
 
