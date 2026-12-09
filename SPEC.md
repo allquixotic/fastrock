@@ -400,6 +400,8 @@ T94|x|Restored Copy Link for conversation URLs and file references. The Windows 
 
 0.5.11 candidate verification on games reproduced the missing Copy Link item on 0.5.10 source. The same right-click test and all 878 Windows Rust tests passed on the fix. macOS compiled. The user waived the games desktop checks for this release. CI covers the native clipboard. [Windows regression results](docs/benchmarks/0511-copy-link-2026-12-09.json)
 
+0.5.11 release acceptance: [CI 48391580701](https://github.com/allquixotic/fastrock/actions/runs/48391580701) verified the Windows publisher signature and timestamp, exercised Copy Link on the signed executable, and published the [Windows x64 ZIP](https://github.com/allquixotic/fastrock/releases/tag/v0.5.11%2Bbuild.1).
+
 0.5.10 release acceptance: CI 48131311218 compiled macOS, passed 878 Windows Rust tests, 44 native signed-executable cases, migration, catalog and scroll. Public ZIP checksum, Authenticode publisher and timestamp, both attestations and 12 downloaded contrast checks passed. docs/benchmarks/0510-release-ci-2026-12-08.json.
 
 0.5.9 release acceptance: CI 45721108874 attempt 3 compiled macOS and passed 878 Windows Rust tests, 44 signed native cases, migration, catalog and scroll. Verified public ZIP digest, Authenticode publisher and timestamp, online and bundled attestations, and 12 native contrast captures on the downloaded binary. docs/benchmarks/059-release-ci-2026-11-26.json.

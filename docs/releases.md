@@ -1,6 +1,8 @@
-# Fastrock 0.5.11 release candidate
+# Fastrock 0.5.11 stable
 
 Right-click a link in a conversation and choose **Copy Link** to copy its destination. This works for wrapped web links, file references with line numbers, and links in tables.
+
+[Signed Windows x64 ZIP](https://github.com/allquixotic/fastrock/releases/download/v0.5.11%2Bbuild.1/fastrock-0.5.11-windows-x64.zip) · [Release workflow](https://github.com/allquixotic/fastrock/actions/runs/48391580701)
 
 # Fastrock 0.5.10 stable
 
