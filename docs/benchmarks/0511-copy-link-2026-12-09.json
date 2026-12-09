@@ -1,0 +1,35 @@
+{
+  "version": "0.5.11",
+  "test_date": "2026-12-09",
+  "host": "games (Windows 11 x64)",
+  "test": "window_runtime::tests::v1_v2_v3_scroll_surface_loss_and_wrapped_link_hits",
+  "interaction": "Right press and release on a rendered conversation link before any mouse move. Inspect the opened Slint popup for the Copy Link item.",
+  "released_source": {
+    "tag": "v0.5.10+build.1",
+    "commit": "762b550bdeb4b6ddb54e91c6535f94072aecadf1",
+    "test_change": "Applied the regression assertion to the released source, matching its original item title, Copy link.",
+    "result": "FAIL",
+    "assertion": "right-clicked glyph must offer Copy Link"
+  },
+  "fixed_source": {
+    "commit": "35a90b098709aebedfd5d8fce9de5c70e2bfb218",
+    "result": "PASS",
+    "menu_item": "Copy Link",
+    "candidate_exe_sha256": "cc4f4b4f313d5f16f86db2075f1d0e5c80211f18a776f30f8d2bef5e56f194d0"
+  },
+  "windows_rust_tests_passed": {
+    "app": 831,
+    "workspace": 47
+  },
+  "windows_rust_total_passed": 878,
+  "windows_standalone_fixtures_passed": [
+    "embedded_goose",
+    "store_startup"
+  ],
+  "windows_release_policy_tests": {
+    "passed": 5,
+    "skipped_apple_symbol_test": 1
+  },
+  "macos_compile": "PASS",
+  "scope": "The test uses a software-rendered Slint popup. The Windows desktop clipboard fixture and guarded scale benchmark have separate release checks."
+}
