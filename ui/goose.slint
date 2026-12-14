@@ -28,6 +28,7 @@ export global GooseState {
     callback refresh();
     callback choose(id: string, value: string);
     in property <bool> effort-available;
+    in property <bool> converse-astra;
     in property <string> effort-context;
     in property <string> effort-status;
     in property <string> applied-effort;
@@ -125,6 +126,11 @@ export component GooseControls inherits Rectangle {
                     FlatButton { horizontal-stretch: 0; text: "Clear effort default"; enabled: !GooseState.busy && !GooseState.changing; clicked => { GooseState.save-effort-default(true); } }
                 }
                 if GooseState.effort-status != "": Text { text: GooseState.effort-status; color: Theme.text-muted; wrap: word-wrap; }
+                if GooseState.converse-astra: Text {
+                    text: "Goose saves this effort but omits it on Bedrock Converse. Use a Bedrock Responses profile to send it.";
+                    color: Theme.text-muted;
+                    wrap: word-wrap;
+                }
                 Text { text: "Mode controls tool permissions. Tool processes are not sandboxed."; color: Theme.text-faint; wrap: word-wrap; font-size: Theme.font-size-small; }
             }
         }

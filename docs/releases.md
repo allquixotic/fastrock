@@ -1,3 +1,11 @@
+# Fastrock 0.5.12 stable
+
+[GPT-6.3 Astra](goose-acp.md#gpt-63-astra) appears in Model options and starts at **High** reasoning. Saved defaults take precedence for their exact provider and model ID. OpenAI and Bedrock Responses send the selected effort. Goose's built-in Bedrock Converse route omits effort for GPT models.
+
+Fastrock embeds [Goose 1.63.0](https://github.com/aaif-goose/goose/releases/tag/v1.63.0). Chrono, Serde, Similar, Tokio and Unicode Segmentation were updated. All 61 direct registry crates use their latest stable releases as of December 14. The Codex support crates remain at 0.170.0 because versions through 0.177.4 pin an image library incompatible with Slint 1.19.1. [Dependency versions and revisions](benchmarks/0512-dependencies-2026-12-14.json)
+
+On games, 881 Rust tests and all 46 native cases passed. The Astra fixture checked the model IDs and reasoning levels in local HTTP requests. The guarded comparison with 0.3.4 completed at 1,000 conversations, eight simultaneous streams and 10,000 history messages. macOS compiled for compatibility. [Windows verification](benchmarks/0512-games-2026-12-14.json)
+
 # Fastrock 0.5.11 stable
 
 Right-click a link in a conversation and choose **Copy Link** to copy its destination. This works for wrapped web links, file references with line numbers, and links in tables.

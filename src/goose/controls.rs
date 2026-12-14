@@ -117,6 +117,7 @@ impl AppController {
             thread.and_then(|t| t.thread_id.as_deref()).unwrap_or("")
         );
         let context_changed = state.get_effort_context() != context;
+        state.set_converse_astra(super::astra::converse(provider, model));
         if context_changed {
             state.set_effort_context(context.into());
             state.set_effort_status("".into());

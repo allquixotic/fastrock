@@ -22,6 +22,15 @@ pub(super) async fn refresh() -> Result<()> {
         use goose_runtime::config::declarative_providers as api;
         let config = Config::global();
         let mut result = Snapshot::default();
+        if let Ok(url) = config.get_param::<String>("OPENAI_BASE_URL") {
+            result.routes.insert(
+                "openai".into(),
+                super::speed::Route {
+                    url,
+                    path: String::new(),
+                },
+            );
+        }
         for name in super::setup::PROVIDERS {
             if super::provider_readiness::builtin(config, name) {
                 result.ready.insert(name.into());
@@ -62,6 +71,9 @@ pub(super) async fn refresh() -> Result<()> {
         .write()
         .map_err(|_| anyhow::anyhow!("Provider choices unavailable"))? = snapshot;
     Ok(())
+}
+pub(super) fn openai_route(provider: &str) -> Option<super::speed::Route> {
+    SNAPSHOT.read().ok()?.routes.get(provider).cloned()
 }
 pub(super) fn ultrafast(provider: &str, model: &str) -> bool {
     SNAPSHOT

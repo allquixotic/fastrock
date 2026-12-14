@@ -6,7 +6,7 @@ rebuilt using Slint buttons, editors, lists, layouts and dialogs. Rally document
 occupy their own horizontal tabs under the permanent Rally sidebar project.
 Conversations use the sidebar and a separate title/action header.
 
-Fastrock 0.5.11 embeds unmodified Goose **1.62.0** and vwork
+Fastrock 0.5.12 embeds unmodified Goose **1.63.0** and vwork
 **0.4.2**. No separate Goose or vwork installation is required. Goose runs on
 Fastrock's Tokio runtime through bounded memory streams. Existing Goose
 configuration, credentials, extensions and sessions remain separate from Fastrock
@@ -23,6 +23,8 @@ undo/redo history to disk; Ctrl+Z can also restore text after Send.
 
 Fastrock supports Bedrock, direct OpenAI, direct Anthropic, and MAI Code 2 Flash
 through a [Microsoft Foundry project with Azure CLI sign-in](docs/goose-acp.md#microsoft-foundry-and-azure-cli).
+[GPT-6.3 Astra](docs/goose-acp.md#gpt-63-astra) defaults to **High** reasoning.
+Use OpenAI or a Bedrock Responses profile to send the selected effort.
 Expand **Goose options** above Send for the session's model, mode and supported
 reasoning choices. External Codex and remote agent connections are removed;
 Codex files remain untouched. [Embedded runtime status and limitations](docs/goose-acp.md)
@@ -44,7 +46,7 @@ available, without selecting a more expensive model.
 
 ## Releases
 
-[Fastrock **0.5.11**](https://github.com/allquixotic/fastrock/releases/tag/v0.5.11%2Bbuild.1)
+[Fastrock **0.5.12**](https://github.com/allquixotic/fastrock/releases/tag/v0.5.12)
 is distributed as a signed Windows x64 ZIP. Extract it and run `fastrock.exe`;
 no separate Goose or vwork installation is needed. Use **Quit** in an older
 version's tray menu before launching the new version. See

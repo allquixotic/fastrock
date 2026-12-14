@@ -2243,9 +2243,9 @@ dependencies = [
 
 [[package]]
 name = "chrono"
-version = "0.4.45"
+version = "0.4.46"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1aa79e62e7697b8e29b513a68abacf485adcd1fe8284a4316c5ae868e6633327"
+checksum = "5431821880927e54cba8ee9780c01a498b96e7ae3e8fc9916bdd85c073c1e8cb"
 dependencies = [
  "iana-time-zone",
  "js-sys",
@@ -4567,7 +4567,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users 0.5.3",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -5189,7 +5189,7 @@ dependencies = [
 
 [[package]]
 name = "fastrock"
-version = "0.5.11"
+version = "0.5.12"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -5251,7 +5251,7 @@ dependencies = [
  "serde_yaml",
  "sha2 0.11.3",
  "shlex 2.0.1",
- "similar 3.2.1",
+ "similar 3.3.0",
  "slint",
  "slint-build",
  "tempfile",
@@ -6707,8 +6707,8 @@ dependencies = [
 
 [[package]]
 name = "goose"
-version = "1.62.0"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+version = "1.63.0"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "agent-client-protocol",
  "agent-client-protocol-schema",
@@ -6762,7 +6762,6 @@ dependencies = [
  "rcgen",
  "regex",
  "reqwest 0.13.5",
- "ring",
  "rmcp 3.9.0",
  "rustls",
  "schemars 1.2.3",
@@ -6802,8 +6801,8 @@ dependencies = [
 
 [[package]]
 name = "goose-acp-macros"
-version = "1.62.0"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+version = "1.63.0"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "quote",
  "syn 3.0.10",
@@ -6812,7 +6811,7 @@ dependencies = [
 [[package]]
 name = "goose-acp-types"
 version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "agent-client-protocol",
  "agent-client-protocol-schema",
@@ -6823,8 +6822,8 @@ dependencies = [
 
 [[package]]
 name = "goose-mcp"
-version = "1.62.0"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+version = "1.63.0"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -10153,7 +10152,7 @@ dependencies = [
 [[package]]
 name = "oi-kit-agent"
 version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10170,6 +10169,7 @@ dependencies = [
  "regex",
  "reqwest 0.13.5",
  "rmcp 3.9.0",
+ "rustls",
  "serde",
  "serde_json",
  "serde_yaml",
@@ -10186,7 +10186,7 @@ dependencies = [
 [[package]]
 name = "oi-kit-context-management"
 version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10202,7 +10202,7 @@ dependencies = [
 [[package]]
 name = "oi-kit-download-manager"
 version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "anyhow",
  "once_cell",
@@ -10215,7 +10215,7 @@ dependencies = [
 [[package]]
 name = "oi-kit-provider-types"
 version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -10244,7 +10244,7 @@ dependencies = [
 [[package]]
 name = "oi-kit-providers"
 version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=12226d47d49606fae384e3e212c68f08ef862454#12226d47d49606fae384e3e212c68f08ef862454"
+source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -10256,6 +10256,7 @@ dependencies = [
  "oi-kit-provider-types",
  "reqwest 0.13.5",
  "rmcp 3.9.0",
+ "rustls",
  "serde",
  "serde_json",
  "tokio",
@@ -10265,6 +10266,7 @@ dependencies = [
  "url",
  "urlencoding",
  "uuid",
+ "zstd 0.14.5",
 ]
 
 [[package]]
@@ -12330,7 +12332,6 @@ dependencies = [
  "bytes",
  "cookie",
  "cookie_store",
- "encoding_rs",
  "futures-channel",
  "futures-core",
  "futures-util",
@@ -12343,7 +12344,6 @@ dependencies = [
  "hyper-util",
  "js-sys",
  "log",
- "mime",
  "mime_guess",
  "percent-encoding",
  "pin-project-lite",
@@ -12678,9 +12678,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.46"
+version = "0.23.49"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "48e13bd8c0e9365c43cfa5c9e8f9ad49d3c8444926c9aac819e0e4dc503c8fdf"
+checksum = "4f50569e424c72a5b49c9f321ca3ecde65f8eb362d4e4c97d651575eb6bec11f"
 dependencies = [
  "aws-lc-rs",
  "log",
@@ -13136,9 +13136,9 @@ checksum = "1ee22067b7ccd072eeb64454b9c6e1b33b61cd0d49e895fd48676a184580e0c3"
 
 [[package]]
 name = "serde"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4148590afebada386688f18773da617792bf2ef03ffc1e4cbd2b1d45b023e0ba"
+checksum = "8437a8b4601ee770ce0c773480d21c760ee62f8fd64acfa662c4ab70a984f7a9"
 dependencies = [
  "serde_core",
  "serde_derive",
@@ -13146,18 +13146,18 @@ dependencies = [
 
 [[package]]
 name = "serde_core"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "67dca2c9c51e58a4791a4b1ed58308b39c64224d349a935ab5039aa360942a48"
+checksum = "10d1b8f4d9b0d838d1d99669695e4f1624eee663c864b8082bf19e9ee97d9d28"
 dependencies = [
  "serde_derive",
 ]
 
 [[package]]
 name = "serde_derive"
-version = "1.0.229"
+version = "1.0.230"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "e7a5d71263a5a7d47b41f6b3f06ba276f10cc18b0931f1799f710578e2309348"
+checksum = "b0ae7ca74a3d1f19b1f0505dd53c9be96d8f4b54175516764124da7422cfb85e"
 dependencies = [
  "proc-macro2",
  "quote",
@@ -13518,9 +13518,9 @@ checksum = "bbbb5d9659141646ae647b42fe094daf6c6192d1620870b449d9557f748b2daa"
 
 [[package]]
 name = "similar"
-version = "3.2.1"
+version = "3.3.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "d2f8bec09ae8fae0f4f265a4559a9334be3929d8504e9b536df0a41302bd1733"
+checksum = "2bfe70f49889649adf3570fc2c89c7c8a858f05539d5b5befe3707c66483f24e"
 dependencies = [
  "bstr",
 ]
@@ -14561,7 +14561,7 @@ dependencies = [
  "parking_lot",
  "rustix 1.1.6",
  "signal-hook",
- "windows-sys 0.61.2",
+ "windows-sys 0.101.0",
 ]
 
 [[package]]
@@ -14900,9 +14900,9 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.54.1"
+version = "1.54.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "b52fd3255258d26fac7264ab5a76b53c13367136dc011d3d6ad4f8ed070396a3"
+checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
 dependencies = [
  "bytes",
  "libc",
@@ -15710,9 +15710,9 @@ checksum = "aa04c955db05429d464c74d495c1ee677e1866e783a4c3747f9c0cef7756cabf"
 
 [[package]]
 name = "unicode-segmentation"
-version = "1.13.3"
+version = "1.14.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "c6f5d3c3b1bf09027a88a6bc961fc00497d651009560b5463668dc81b0fa87a8"
+checksum = "8d309bcbf7a8c8c9b320728bfe9b8c49c0f177e26fd5bff47528db4cb7df8ddc"
 
 [[package]]
 name = "unicode-truncate"

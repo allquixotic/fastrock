@@ -1,6 +1,6 @@
-# Embedded Goose in Fastrock 0.5.10
+# Embedded Goose in Fastrock 0.5.12
 
-Goose 1.62.0 is pinned at `12226d47d49606fae384e3e212c68f08ef862454`.
+Goose 1.63.0 is pinned at `b36eb94b2627949b741a07834646bb6b41717061`.
 Its source is unchanged. Fastrock calls the public `StateMachineServices`, `AcpConnection` and `serve`
 APIs on its own Tokio runtime, connected to the UI adapter by a bounded memory
 stream. There is no Goose process or HTTP/stdio hop to an external Goose service.
@@ -38,7 +38,7 @@ Fastrock permits `aws_bedrock`, `openai`, `anthropic`, and supported named
 profiles, including Microsoft Foundry. It checks creation,
 restoration and switching before dispatch because Goose's ACP provider factory
 does not cover every internal session path. Native provider choices follow the
-same scope. Goose 1.62.0 opens sessions saved in Chat mode in Approve mode,
+same scope. Goose 1.63.0 opens sessions saved in Chat mode in Approve mode,
 which asks before tool calls. Model and reasoning choices come from Goose, with manual Bedrock
 effort entry when the model has no usable choices. Rejected provider
 selections preserve existing settings and history. The default alias retains the
@@ -60,7 +60,7 @@ In **Model options → Thinking effort**, enter a value and select **Use effort*
 when Fastrock shows a text field. **Save effort default** remembers the applied
 value for new conversations on that exact provider and model ID. Named Bedrock
 Responses profiles send the exact value. Built-in Bedrock uses Goose's effort
-values and its model-specific request formatter. Goose 1.62.0 serializes
+values and its model-specific request formatter. Goose 1.63.0 serializes
 Converse effort for recognized Claude IDs. Its Converse formatter has no
 effort field for GPT profiles or opaque application inference profile IDs.
 
@@ -132,6 +132,41 @@ requests outside the US. Fastrock uses the deployment you provide.
    demand. If the CLI session expires, sign in again. If Azure returns access
    denied after login, ask your team to check preview access and project
    permissions. [Microsoft Foundry CLI sign-in](https://learn.microsoft.com/en-us/azure/foundry/quickstarts/get-started-code).
+
+## GPT-6.3 Astra
+
+Open **Model options** above Send and select **GPT-6.3 Astra** for your
+provider. You can also paste the exact ID below and choose **Use model ID**.
+To start new conversations with Astra, save the appropriate ID in
+**Settings → Goose → Provider defaults**.
+
+| Provider or endpoint | Model ID |
+| --- | --- |
+| Direct OpenAI | `gpt-6.3-astra` |
+| Bedrock Runtime, US cross-region | `us.openai.gpt-6.3-astra` |
+| Bedrock Runtime, global cross-region | `global.openai.gpt-6.3-astra` |
+| Bedrock Mantle in us-east-1 | `openai.gpt-6.3-astra` |
+
+**Thinking effort** starts at **High** when you select Astra or start a new
+conversation with it. On OpenAI and Bedrock Responses, choose Low, Medium,
+High, XHigh or Max. **Save effort default** overrides High for that provider
+and model ID. **Clear effort default** restores High for future selections.
+Reopening a conversation keeps its settings.
+
+**Bedrock users who want to control effort** can create a named OpenAI
+profile with a Bedrock API key and the request path `openai/v1/responses`.
+For US cross-region inference from Northern Virginia, set the base URL to
+`https://bedrock-runtime.us-east-1.amazonaws.com/openai/v1` and choose the
+US ID above. For Mantle, use
+`https://bedrock-mantle.us-east-1.api.aws/openai/v1` and the Mantle ID.
+Goose's built-in Bedrock provider uses Converse for US and global IDs. It saves
+the selected effort locally but omits it from GPT Converse requests. Bedrock
+then controls reasoning. Fastrock keeps the endpoint and inference scope you
+selected.
+
+See the [OpenAI model guide](https://developers.openai.com/api/docs/models/gpt-6.3-astra)
+and [Bedrock model card](https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html)
+for capabilities and regional availability.
 
 ## GPT-6.2 on Amazon Bedrock
 

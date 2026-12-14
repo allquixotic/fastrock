@@ -12,6 +12,7 @@ impl Adapter {
             return session.config.clone();
         }
         let mut options = super::provider_policy::visible_options(session.config.clone());
+        super::astra::add_choices(session.config_value("provider"), &mut options);
         options.retain(|o| o["id"] != "speed");
         if let Some(manual) = ManualEffort::for_session(session) {
             options.retain(|o| o["id"] != "thinking_effort");

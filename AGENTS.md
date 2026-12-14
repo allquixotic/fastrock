@@ -132,3 +132,8 @@ Mac compile-only.
 in conversation context menus. Verify on games and publish the signed Windows
 x64 ZIP through CI. Mac compile-only.
 For 0.5.11 the user waived further local checks and the games benchmark. Publish through the signed Windows release workflow.
+
+2026-12-14: user authorizes stable Fastrock 0.5.12 with the latest released
+Goose and direct dependencies, plus GPT-6.3 Astra with High reasoning by
+default. Verify on games under memory guards and publish the signed Windows
+x64 ZIP through CI. Mac compile-only.

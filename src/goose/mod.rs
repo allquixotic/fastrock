@@ -1,4 +1,5 @@
 //! Embedded Goose adapter. Goose owns agents/config/storage; these are UI projections.
+mod astra;
 mod capabilities;
 mod capability_config;
 pub(crate) mod capability_controls;

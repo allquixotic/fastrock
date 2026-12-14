@@ -86,6 +86,13 @@ impl Profile {
 
     fn model_info(&self) -> ModelInfo {
         let model = ModelInfo::new(&self.model);
+        if self.engine == "openai" && super::astra::known_id(&self.model) {
+            let mut model = model
+                .with_context_limit(1_050_000)
+                .with_vision_support(true);
+            model.reasoning = true;
+            return model;
+        }
         if self.is_foundry() {
             let mut model = model.with_context_limit(922_000).with_vision_support(true);
             model.reasoning = true;

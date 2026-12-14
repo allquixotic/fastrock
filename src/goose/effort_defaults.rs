@@ -1,4 +1,4 @@
-//! Per-provider/model defaults and manual effort for Bedrock profiles.
+//! Per-provider/model defaults and effort controls for incomplete Goose catalogs.
 use super::*;
 use anyhow::{Context, Result, ensure};
 use goose_provider_types::{model::ModelConfig, thinking::ThinkingEffort};
@@ -70,12 +70,20 @@ fn effort_option(options: &[Value]) -> Option<&Value> {
 pub(super) enum ManualEffort {
     Goose,
     Responses,
+    Astra,
 }
 
 impl ManualEffort {
     pub(super) fn for_session(session: &Session) -> Option<Self> {
         let provider = session.config_value("provider");
-        if session.config_value("model").is_empty()
+        let model = session.config_value("model");
+        // Goose 1.63 predates Astra's catalog row. Its generic selector can
+        // collapse Max to High and cannot express XHigh. The public request
+        // parameter works for both OpenAI formats and Bedrock Responses.
+        if astra::supported(provider, model) && !astra::converse(provider, model) {
+            return Some(Self::Astra);
+        }
+        if model.is_empty()
             || effort_option(&session.config)
                 .is_some_and(|option| sessions::option_values(option).len() > 1)
         {
@@ -93,7 +101,7 @@ impl ManualEffort {
     fn parameter(self) -> &'static str {
         match self {
             Self::Goose => "thinking_effort",
-            Self::Responses => "reasoning_effort",
+            Self::Responses | Self::Astra => "reasoning_effort",
         }
     }
 
@@ -103,20 +111,38 @@ impl ManualEffort {
                 .as_str()
                 .is_some_and(|value| value.parse::<ThinkingEffort>().is_ok()),
             Self::Responses => sessions::valid_model_id(value),
+            Self::Astra => value.as_str().is_some_and(|v| astra::EFFORTS.contains(&v)),
         }
     }
 
     pub(super) fn saved(self, model: &ModelConfig) -> Option<String> {
-        if self == Self::Responses
+        if self != Self::Goose
             && let Some(reasoning) = model.request_param::<Value>("reasoning")
             && let Some(effort) = reasoning["effort"].as_str()
         {
             return Some(effort.to_owned());
         }
-        model.request_param::<String>(self.parameter())
+        let value = model.request_param::<String>(self.parameter());
+        if self == Self::Astra && value.is_none() {
+            // Conversations created before 0.5.12 can have Goose's original
+            // effort only. Show it on restore without modifying the session.
+            return model.request_param::<String>("thinking_effort");
+        }
+        value
     }
 
     pub(super) fn visible(self, session: &Session) -> Value {
+        if self == Self::Astra {
+            let options = astra::EFFORTS
+                .into_iter()
+                .zip(["Low", "Medium", "High", "XHigh", "Max"])
+                .map(|(value, name)| json!({"value":value,"name":name}))
+                .collect::<Vec<_>>();
+            return json!({
+                "id":"thinking_effort", "name":"Thinking effort", "type":"select",
+                "currentValue":current_manual(session), "options":options
+            });
+        }
         json!({
             "id":"thinking_effort", "name":"Thinking effort", "type":"select",
             "currentValue":current_manual(session), "options":[],
@@ -163,6 +189,14 @@ pub(super) fn set_responses_effort(model: &mut ModelConfig, value: &Value) {
     }
 }
 
+fn default_for(defaults: &Defaults, provider: &str, model: &str) -> Option<String> {
+    defaults
+        .get(provider)
+        .and_then(|models| models.get(model))
+        .cloned()
+        .or_else(|| astra::supported(provider, model).then(|| "high".to_owned()))
+}
+
 impl Adapter {
     /// Caller holds the session gate. Apply only to new sessions or explicit
     /// provider/model changes, never restoration or forks of existing settings.
@@ -180,12 +214,7 @@ impl Adapter {
             let _guard = GATE
                 .lock()
                 .map_err(|_| anyhow::anyhow!("Reasoning defaults unavailable"))?;
-            Ok::<_, anyhow::Error>(
-                read(Config::global())?
-                    .get(&provider)
-                    .and_then(|models| models.get(&model))
-                    .cloned(),
-            )
+            Ok::<_, anyhow::Error>(default_for(&read(Config::global())?, &provider, &model))
         })
         .await
         .map_err(|_| error("Reasoning defaults unavailable"))?
@@ -195,7 +224,10 @@ impl Adapter {
         };
         let supported = self.sessions.lock().await.get(id).is_some_and(|s| {
             let manual = ManualEffort::for_session(s);
-            accepts(s, manual, &desired) && current(s, manual) != desired
+            // Always write Astra's exact wire parameter on selection. A
+            // matching inherited thinking_effort can be remapped by Goose.
+            accepts(s, manual, &desired)
+                && (manual == Some(ManualEffort::Astra) || current(s, manual) != desired)
         });
         if !supported {
             return Ok(None);
@@ -258,6 +290,74 @@ impl Adapter {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn astra_defaults_are_exact_and_saved_effort_wins() {
+        let mut defaults = Defaults::new();
+        let us = "us.openai.gpt-6.3-astra";
+        for (provider, model) in [
+            ("openai", astra::DIRECT),
+            ("aws_bedrock", us),
+            ("aws_bedrock", "global.openai.gpt-6.3-astra"),
+            ("aws_bedrock", astra::MANTLE),
+        ] {
+            assert_eq!(
+                default_for(&defaults, provider, model).as_deref(),
+                Some("high")
+            );
+        }
+        for (provider, model) in [
+            ("anthropic", astra::DIRECT),
+            ("aws_bedrock", "us.openai.gpt-6.2-astra"),
+            ("openai", "gpt-6.3-astra-custom"),
+            ("aws_bedrock", "eu.openai.gpt-6.3-astra"),
+            (
+                "aws_bedrock",
+                "arn:aws:bedrock:us-east-1:123456789012:inference-profile/gpt-6.3-astra",
+            ),
+        ] {
+            assert!(default_for(&defaults, provider, model).is_none());
+        }
+        defaults.insert(
+            "aws_bedrock".into(),
+            BTreeMap::from([(us.into(), "low".into())]),
+        );
+        assert_eq!(
+            default_for(&defaults, "aws_bedrock", us).as_deref(),
+            Some("low")
+        );
+        assert_eq!(
+            default_for(&defaults, "openai", astra::DIRECT).as_deref(),
+            Some("high")
+        );
+    }
+
+    #[test]
+    fn astra_efforts_reach_goose_responses_formatter_unchanged() {
+        use goose_provider_types::formats::openai_responses::create_responses_request;
+        let legacy = ModelConfig::new(astra::DIRECT).with_thinking_effort(ThinkingEffort::Low);
+        assert_eq!(ManualEffort::Astra.saved(&legacy).as_deref(), Some("low"));
+        for id in [
+            astra::DIRECT,
+            astra::MANTLE,
+            "us.openai.gpt-6.3-astra",
+            "global.openai.gpt-6.3-astra",
+        ] {
+            let mut model = ModelConfig::new(id);
+            for effort in astra::EFFORTS {
+                let value = json!(effort);
+                assert!(ManualEffort::Astra.accepts(&value));
+                set_responses_effort(&mut model, &value);
+                let request = create_responses_request(&model, "fixture", &[], &[]).unwrap();
+                assert_eq!(request["model"], id);
+                assert_eq!(request["reasoning"]["effort"], effort);
+                assert_eq!(ManualEffort::Astra.saved(&model).as_deref(), Some(effort));
+            }
+        }
+        for value in ["off", "none", "minimal", "unknown"] {
+            assert!(!ManualEffort::Astra.accepts(&json!(value)));
+        }
+    }
 
     #[test]
     fn v117_manual_bedrock_effort_preserves_exact_responses_payload() {

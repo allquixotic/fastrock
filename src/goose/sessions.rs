@@ -197,7 +197,8 @@ impl Adapter {
                 .map(|s| s.config_value("model").to_owned())
                 .unwrap_or_default();
             if current != model {
-                self.set_config(id, "model", &json!(model)).await?;
+                // Apply the provider/model default once, after the final selection.
+                self.set_config_raw(id, "model", &json!(model)).await?;
             }
         }
         self.refresh_model_settings(id).await?;
@@ -568,6 +569,9 @@ impl Adapter {
                         ManualEffort::Responses => {
                             "Enter a reasoning effort of at most 1024 bytes without control characters"
                         }
+                        ManualEffort::Astra => {
+                            "Choose low, medium, high, xhigh, or max for GPT-6.3 Astra"
+                        }
                     }));
                 }
             } else if self.embedded_runtime && config_id == "model" {
@@ -590,7 +594,7 @@ impl Adapter {
             }
             manual
         };
-        if manual == Some(ManualEffort::Responses) {
+        if matches!(manual, Some(ManualEffort::Responses | ManualEffort::Astra)) {
             // Goose's Responses formatter supports an exact effort string via
             // the public per-session ModelConfig used for the next turn.
             let manager = goose_runtime::session::SessionManager::instance();

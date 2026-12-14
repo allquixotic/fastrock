@@ -1,6 +1,6 @@
 [package]
 name = "fastrock"
-version = "0.5.11"
+version = "0.5.12"
 edition = "2024"
 rust-version = "1.95.0"
 license = "Apache-2.0"
@@ -27,7 +27,7 @@ workspace = true
 
 [dependencies]
 fastrock-workspaces = { path = "crates/fastrock-workspaces" }
-unicode-segmentation = "1.13.3"
+unicode-segmentation = "1.14.0"
 anyhow = { workspace = true }
 arboard = { workspace = true }
 base64 = { workspace = true }
@@ -56,11 +56,11 @@ dunce = { workspace = true }
 futures = { workspace = true }
 # Goose's optional source-symbol parser conflicts with the retained UI protocol's
 # native tree-sitter ABI. Tools and code mode do not require that feature.
-goose-runtime = { package = "goose", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454", default-features = false, features = ["aws-providers", "rustls-tls", "system-keyring", "code-mode"] }
-goose-mcp = { git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454", default-features = false, features = ["bundled-mcp", "rustls-tls"] }
-goose-agent = { package = "oi-kit-agent", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454" }
-goose-context-management = { package = "oi-kit-context-management", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454" }
-goose-provider-types = { package = "oi-kit-provider-types", git = "https://github.com/aaif-goose/goose", rev = "12226d47d49606fae384e3e212c68f08ef862454" }
+goose-runtime = { package = "goose", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061", default-features = false, features = ["aws-providers", "rustls-tls", "system-keyring", "code-mode"] }
+goose-mcp = { git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061", default-features = false, features = ["bundled-mcp", "rustls-tls"] }
+goose-agent = { package = "oi-kit-agent", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061" }
+goose-context-management = { package = "oi-kit-context-management", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061" }
+goose-provider-types = { package = "oi-kit-provider-types", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061" }
 sha2 = "0.11.3"
 hex = "0.4.3"
 regex = "1.13.2"
@@ -104,7 +104,7 @@ axum = { version = "0.8.9", default-features = false, features = ["http1", "json
 keyring = { version = "4.2.0", features = ["apple-native-keyring-store", "windows-native-keyring-store"] }
 keyring-core = "1.1.0"
 csv = "1.4.0"
-chrono = { version = "0.4.45", features = ["serde"] }
+chrono = { version = "0.4.46", features = ["serde"] }
 tokio-tungstenite = { version = "0.30.0", features = ["rustls-tls-native-roots"] }
 tokio = { workspace = true, features = [
     "process",
@@ -197,13 +197,13 @@ image = { version = "0.25.10", default-features = false }
 notify-rust = "4.19.0"
 pulldown-cmark = { version = "0.13.6", default-features = false }
 rfd = "0.18.0"
-serde = { version = "1.0.229", features = ["rc"] }
+serde = { version = "1.0.230", features = ["rc"] }
 serde_json = "1.0.157"
 shlex = "2.0.1"
-similar = "3.2.1"
+similar = "3.3.0"
 slint = { version = "=1.19.1", default-features = false }
 thiserror = "2.0.21"
-tokio = "1.54.1"
+tokio = "1.54.2"
 toml = "1.2.3"
 toml_edit = "0.25.21"
 url = "2.5.9"
