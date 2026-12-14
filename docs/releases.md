@@ -6,6 +6,10 @@ Fastrock embeds [Goose 1.63.0](https://github.com/aaif-goose/goose/releases/tag/
 
 On games, 881 Rust tests and all 46 native cases passed. The Astra fixture checked the model IDs and reasoning levels in local HTTP requests. The guarded comparison with 0.3.4 completed at 1,000 conversations, eight simultaneous streams and 10,000 history messages. macOS compiled for compatibility. [Windows verification](benchmarks/0512-games-2026-12-14.json)
 
+[Download the signed Windows x64 ZIP](https://github.com/allquixotic/fastrock/releases/download/v0.5.12/fastrock-0.5.12-windows-x64.zip) · [Release workflow](https://github.com/allquixotic/fastrock/actions/runs/49335370166) · [Verification record](benchmarks/0512-release-ci-2026-12-14.json)
+
+CI passed all 46 native cases on the signed executable. The downloaded ZIP matched the published SHA-256 and both provenance attestations. Windows verified the publisher and timestamp, and the downloaded executable passed the Astra fixture on games.
+
 # Fastrock 0.5.11 stable
 
 Right-click a link in a conversation and choose **Copy Link** to copy its destination. This works for wrapped web links, file references with line numbers, and links in tables.

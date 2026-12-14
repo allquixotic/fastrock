@@ -401,6 +401,8 @@ T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex
 T94|x|Restored Copy Link for conversation URLs and file references. The Windows regression test passed. The signed release workflow exercises the native menu and clipboard|V3,V4,V37,V45,I.links
 T95|x|Goose 1.63.0, latest compatible direct dependencies and GPT-6.3 Astra with High reasoning by default. Windows passed 881 Rust tests, 46 native cases and the guarded 1,000/eight/10,000 comparison against 0.3.4. macOS compiled. docs/benchmarks/0512-games-2026-12-14.json|V37,V39,V45,V121,I.goose,I.distribution
 
+[0.5.12 release verification](docs/benchmarks/0512-release-ci-2026-12-14.json) records the signed Windows x64 ZIP, 881 Rust tests, 46 native cases, the public download's Astra fixture, signature, timestamp, checksum and provenance. [CI 49335370166](https://github.com/allquixotic/fastrock/actions/runs/49335370166)
+
 0.5.11 candidate verification on games reproduced the missing Copy Link item on 0.5.10 source. The same right-click test and all 878 Windows Rust tests passed on the fix. macOS compiled. The user waived the games desktop checks for this release. CI covers the native clipboard. [Windows regression results](docs/benchmarks/0511-copy-link-2026-12-09.json)
 
 0.5.11 release acceptance: [CI 48391580701](https://github.com/allquixotic/fastrock/actions/runs/48391580701) verified the Windows publisher signature and timestamp, exercised Copy Link on the signed executable, and published the [Windows x64 ZIP](https://github.com/allquixotic/fastrock/releases/tag/v0.5.11%2Bbuild.1).
