@@ -1,6 +1,6 @@
 [package]
 name = "fastrock"
-version = "0.5.12"
+version = "0.5.13"
 edition = "2024"
 rust-version = "1.95.0"
 license = "Apache-2.0"
@@ -56,11 +56,11 @@ dunce = { workspace = true }
 futures = { workspace = true }
 # Goose's optional source-symbol parser conflicts with the retained UI protocol's
 # native tree-sitter ABI. Tools and code mode do not require that feature.
-goose-runtime = { package = "goose", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061", default-features = false, features = ["aws-providers", "rustls-tls", "system-keyring", "code-mode"] }
-goose-mcp = { git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061", default-features = false, features = ["bundled-mcp", "rustls-tls"] }
-goose-agent = { package = "oi-kit-agent", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061" }
-goose-context-management = { package = "oi-kit-context-management", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061" }
-goose-provider-types = { package = "oi-kit-provider-types", git = "https://github.com/aaif-goose/goose", rev = "b36eb94b2627949b741a07834646bb6b41717061" }
+goose-runtime = { package = "goose", git = "https://github.com/aaif-goose/goose", rev = "360f14ee4502bc815f57a632632dd516c983e816", default-features = false, features = ["aws-providers", "rustls-tls", "system-keyring", "code-mode"] }
+goose-mcp = { git = "https://github.com/aaif-goose/goose", rev = "360f14ee4502bc815f57a632632dd516c983e816", default-features = false, features = ["bundled-mcp", "rustls-tls"] }
+goose-agent = { package = "oi-kit-agent", git = "https://github.com/aaif-goose/goose", rev = "360f14ee4502bc815f57a632632dd516c983e816" }
+goose-context-management = { package = "oi-kit-context-management", git = "https://github.com/aaif-goose/goose", rev = "360f14ee4502bc815f57a632632dd516c983e816" }
+goose-provider-types = { package = "oi-kit-provider-types", git = "https://github.com/aaif-goose/goose", rev = "360f14ee4502bc815f57a632632dd516c983e816" }
 sha2 = "0.11.3"
 hex = "0.4.3"
 regex = "1.13.2"
@@ -194,7 +194,7 @@ dirs = "7.0.0"
 dunce = "1.0.5"
 futures = { version = "0.3.34", default-features = false }
 image = { version = "0.25.10", default-features = false }
-notify-rust = "4.19.0"
+notify-rust = "4.19.1"
 pulldown-cmark = { version = "0.13.6", default-features = false }
 rfd = "0.18.0"
 serde = { version = "1.0.230", features = ["rc"] }
@@ -203,16 +203,16 @@ shlex = "2.0.1"
 similar = "3.3.0"
 slint = { version = "=1.19.1", default-features = false }
 thiserror = "2.0.21"
-tokio = "1.54.2"
+tokio = "1.55.0"
 toml = "1.2.3"
-toml_edit = "0.25.21"
+toml_edit = "0.25.22"
 url = "2.5.9"
-tracing = "0.1.44"
-tracing-appender = "0.2.5"
-tracing-subscriber = "0.3.23"
+tracing = "0.1.45"
+tracing-appender = "0.2.6"
+tracing-subscriber = "0.3.24"
 uuid = "1.29.3"
 webbrowser = "1.2.8"
-libc = "0.2.191"
+libc = "0.2.192"
 windows-sys = "0.101.0"
 slint-build = { version = "=1.19.1", default-features = false }
 pretty_assertions = "1.4.1"

@@ -351,6 +351,9 @@ mod tests {
                 let request = create_responses_request(&model, "fixture", &[], &[]).unwrap();
                 assert_eq!(request["model"], id);
                 assert_eq!(request["reasoning"]["effort"], effort);
+                if id == astra::DIRECT {
+                    assert_eq!(request["reasoning"]["summary"], "auto");
+                }
                 assert_eq!(ManualEffort::Astra.saved(&model).as_deref(), Some(effort));
             }
         }
@@ -364,19 +367,25 @@ mod tests {
         use goose_provider_types::formats::openai_responses::create_responses_request;
 
         let model = "us.openai.gpt-future-fixture";
-        for params in [
-            BTreeMap::new(),
-            BTreeMap::from([("reasoning".into(), json!({"effort":"low","summary":"auto"}))]),
-        ] {
-            let mut config =
-                ModelConfig::new(model).with_merged_request_params(params.into_iter().collect());
+        // Goose 1.64 only supplies an automatic summary for recognized OpenAI
+        // reasoning models. Preserve an explicit summary on opaque IDs.
+        for summary in [None, Some("auto"), Some("detailed")] {
+            let mut config = ModelConfig::new(model);
+            if let Some(summary) = summary {
+                let reasoning = json!({"effort":"low","summary":summary});
+                config =
+                    config.with_merged_request_params([("reasoning".into(), reasoning)].into());
+            }
             let effort = json!("xhigh");
             assert!(ManualEffort::Responses.accepts(&effort));
             set_responses_effort(&mut config, &effort);
             let request = create_responses_request(&config, "fixture", &[], &[]).unwrap();
             assert_eq!(request["model"], model);
             assert_eq!(request["reasoning"]["effort"], effort);
-            assert_eq!(request["reasoning"]["summary"], "auto");
+            assert_eq!(
+                request["reasoning"].get("summary"),
+                summary.map(Value::from).as_ref()
+            );
             assert_eq!(
                 ManualEffort::Responses.saved(&config).as_deref(),
                 Some("xhigh")

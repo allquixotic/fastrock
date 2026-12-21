@@ -5189,7 +5189,7 @@ dependencies = [
 
 [[package]]
 name = "fastrock"
-version = "0.5.12"
+version = "0.5.13"
 dependencies = [
  "accesskit",
  "accesskit_consumer",
@@ -5260,7 +5260,7 @@ dependencies = [
  "tokio-tungstenite 0.30.0",
  "tokio-util",
  "toml 1.2.3+spec-1.1.0",
- "toml_edit 0.25.21+spec-1.1.0",
+ "toml_edit 0.25.22+spec-1.1.0",
  "tracing",
  "tracing-appender",
  "tracing-subscriber",
@@ -5765,9 +5765,9 @@ checksum = "53c0fa8157de1303bfffdaa1cc2a673bfffb60102f76b0ef4441659124373fed"
 
 [[package]]
 name = "futures-lite"
-version = "2.6.1"
+version = "2.7.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f78e10609fe0e0b3f4157ffab1876319b5b0db102a2c60dc4626306dc46b44ad"
+checksum = "28aadd44bf60a243dd4f49b467a5ff30fee9e4dbaed326795d433ffa8a561730"
 dependencies = [
  "fastrand",
  "futures-core",
@@ -6707,8 +6707,8 @@ dependencies = [
 
 [[package]]
 name = "goose"
-version = "1.63.0"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "1.64.0"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "agent-client-protocol",
  "agent-client-protocol-schema",
@@ -6801,8 +6801,8 @@ dependencies = [
 
 [[package]]
 name = "goose-acp-macros"
-version = "1.63.0"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "1.64.0"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "quote",
  "syn 3.0.10",
@@ -6810,8 +6810,8 @@ dependencies = [
 
 [[package]]
 name = "goose-acp-types"
-version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "0.1.0-alpha.17"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "agent-client-protocol",
  "agent-client-protocol-schema",
@@ -6822,8 +6822,8 @@ dependencies = [
 
 [[package]]
 name = "goose-mcp"
-version = "1.63.0"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "1.64.0"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "anyhow",
  "base64 0.23.1",
@@ -8635,9 +8635,9 @@ checksum = "32f454fd6831a29c0e827ed075bca2a15be201bd57f4168f0fd1041124eab17e"
 
 [[package]]
 name = "libc"
-version = "0.2.191"
+version = "0.2.192"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "65cd87c9a6d60536580b316ad985726104730a5151c99845f2490428ef91240a"
+checksum = "8cccbe505377e09edd634cc071be482879f2a2c6e8503a71693da34dba924308"
 
 [[package]]
 name = "libdbus-sys"
@@ -9014,9 +9014,9 @@ dependencies = [
 
 [[package]]
 name = "mac-notification-sys"
-version = "0.6.15"
+version = "0.6.16"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "fd604973958ddcc11b561193c0fb96ba146506ef2f231ef2e7c35fd2cbc9beca"
+checksum = "3742d444d053d3eef0787b08bebde4839dd4540195c8313d119dc4eccbc444a5"
 dependencies = [
  "cc",
  "log",
@@ -9175,9 +9175,9 @@ dependencies = [
 
 [[package]]
 name = "mio"
-version = "1.2.4"
+version = "1.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "1788edb87fdc09c7e26304471e2f5be8cdefb1b6930d6e3985fc02ff53bf86ee"
+checksum = "2cdc282e00476816b4c0672d24e3cbf09caf9fef4916d8910fd9ffcefaebdc0b"
 dependencies = [
  "libc",
  "log",
@@ -9507,9 +9507,9 @@ dependencies = [
 
 [[package]]
 name = "notify-rust"
-version = "4.19.0"
+version = "4.19.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "57da5b5d3b7809bf71858da5a2818c3404ca4688c02c8abecdda0fcdec235df3"
+checksum = "218ebf2ec539038fbd9ffbc292e78a186586efcf1e39e51a2df102d0b9b4ef46"
 dependencies = [
  "futures-lite",
  "log",
@@ -10151,8 +10151,8 @@ dependencies = [
 
 [[package]]
 name = "oi-kit-agent"
-version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "0.1.0-alpha.17"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10185,8 +10185,8 @@ dependencies = [
 
 [[package]]
 name = "oi-kit-context-management"
-version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "0.1.0-alpha.17"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "anyhow",
  "async-trait",
@@ -10201,8 +10201,8 @@ dependencies = [
 
 [[package]]
 name = "oi-kit-download-manager"
-version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "0.1.0-alpha.17"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "anyhow",
  "once_cell",
@@ -10214,8 +10214,8 @@ dependencies = [
 
 [[package]]
 name = "oi-kit-provider-types"
-version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "0.1.0-alpha.17"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -10243,8 +10243,8 @@ dependencies = [
 
 [[package]]
 name = "oi-kit-providers"
-version = "0.1.0-alpha.16"
-source = "git+https://github.com/aaif-goose/goose?rev=b36eb94b2627949b741a07834646bb6b41717061#b36eb94b2627949b741a07834646bb6b41717061"
+version = "0.1.0-alpha.17"
+source = "git+https://github.com/aaif-goose/goose?rev=360f14ee4502bc815f57a632632dd516c983e816#360f14ee4502bc815f57a632632dd516c983e816"
 dependencies = [
  "anyhow",
  "async-stream",
@@ -11230,7 +11230,7 @@ version = "3.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "e67ba7e9b2b56446f1d419b1d807906278ffa1a658a8a5d8a39dcb1f5a78614f"
 dependencies = [
- "toml_edit 0.25.21+spec-1.1.0",
+ "toml_edit 0.25.22+spec-1.1.0",
 ]
 
 [[package]]
@@ -13635,7 +13635,7 @@ dependencies = [
  "derive_more 2.1.1",
  "i-slint-compiler",
  "spin_on",
- "toml_edit 0.25.21+spec-1.1.0",
+ "toml_edit 0.25.22+spec-1.1.0",
 ]
 
 [[package]]
@@ -14900,19 +14900,18 @@ checksum = "fd3ca314f692efd6c868f8408f53fe444634a845f96c028b97d35f6a1f79f0ee"
 
 [[package]]
 name = "tokio"
-version = "1.54.2"
+version = "1.55.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "f7702d3d4e86c25d85d951165f46c3ca888d603a63ed730268bec62f60d67312"
+checksum = "ecb21a858e7bdbe77dd1bc4a733743458aa1264d26f127ee7de297c57de2af1e"
 dependencies = [
  "bytes",
  "libc",
  "mio",
- "parking_lot",
  "pin-project-lite",
  "signal-hook-registry",
  "socket2",
  "tokio-macros",
- "windows-sys 0.61.2",
+ "windows-link 0.101.0",
 ]
 
 [[package]]
@@ -15112,9 +15111,9 @@ dependencies = [
 
 [[package]]
 name = "toml_edit"
-version = "0.25.21+spec-1.1.0"
+version = "0.25.22+spec-1.1.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "88497dab46de5bf343ec66b05c251e48c6213f3e9170c70a70a823f7abe886a4"
+checksum = "6b9e2f174230a9e221833335599d494f42b5888d57ba05bad4ea1eea52708a79"
 dependencies = [
  "indexmap 2.14.2",
  "toml_datetime 1.1.3+spec-1.1.0",
@@ -15265,9 +15264,9 @@ checksum = "95e2d891464ff33bc1814c4cbbb251bae7800458b1efdb6ac8b7c01ee6382563"
 
 [[package]]
 name = "tracing"
-version = "0.1.44"
+version = "0.1.45"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "63e71662fa4b2a2c3a26f570f037eb95bb1f85397f3cd8076caed2f026a6d100"
+checksum = "9261c4c33832b1ab2d4467efefbcb48b616461db0bc85dbbb398ef8058d71e77"
 dependencies = [
  "log",
  "pin-project-lite",
@@ -15277,9 +15276,9 @@ dependencies = [
 
 [[package]]
 name = "tracing-appender"
-version = "0.2.5"
+version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "050686193eb999b4bb3bc2acfa891a13da00f79734704c4b8b4ef1a10b368a3c"
+checksum = "56e3fe0775abb70cbc66b077673efaa6dcaaf562728ff553d61e82537737a554"
 dependencies = [
  "crossbeam-channel",
  "symlink",
@@ -15290,13 +15289,13 @@ dependencies = [
 
 [[package]]
 name = "tracing-attributes"
-version = "0.1.31"
+version = "0.1.32"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "7490cfa5ec963746568740651ac6781f701c9c5ea257c58e057f3ba8cf69e8da"
+checksum = "a1bf18edb3c3149ac77584ae2b04ad490ff938f9acf35a61296cf105509fef64"
 dependencies = [
  "proc-macro2",
  "quote",
- "syn 2.0.119",
+ "syn 3.0.10",
 ]
 
 [[package]]
@@ -15360,9 +15359,9 @@ dependencies = [
 
 [[package]]
 name = "tracing-subscriber"
-version = "0.3.23"
+version = "0.3.24"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "cb7f578e5945fb242538965c2d0b04418d38ec25c79d160cd279bf0731c8d319"
+checksum = "9e98ad6ef3fc67ef03a0d0907ced80cb96de58862a9bcca4cb7b97405178c213"
 dependencies = [
  "matchers",
  "nu-ansi-term",

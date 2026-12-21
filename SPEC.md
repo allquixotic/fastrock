@@ -43,6 +43,7 @@ Broader GUI contract: repository `GUI.md`.
 - 2026-12-08 authorization: 0.5.10, unmodified latest released Goose, refresh direct Cargo dependencies, pin newest Rust nightly. Windows guarded acceptance and signed x64 ZIP through CI. Mac compile only.
 - 2026-12-09 authorization: release 0.5.11 for transcript Copy Link. Publish the signed Windows x64 ZIP through CI. The user waived remaining local verification for this release. macOS compile only.
 - 2026-12-14 authorization for 0.5.12 covers Goose, direct dependencies and GPT-6.3 Astra with High reasoning by default. Retain guarded games acceptance and signed Windows x64 CI publication.
+- 2026-12-21 authorization for 0.5.13 covers the latest stable Goose and direct dependencies. Verify on games with memory guards, compile macOS and publish the signed Windows x64 ZIP through CI.
 
 ## §I INTERFACES
 - I.scroll: wheel, scrollbar, Jump to latest in conversation pane.
@@ -400,6 +401,7 @@ T92|x|High-contrast selection in both themes across transcript, editors, file vi
 T93|x|Goose 1.62.0, 61 direct registry crates at latest stable, compatible Codex 0.170.0 and nightly-2026-12-08. Games passed 878 Rust tests, all 44 native cases including close-to-tray and relaunch, and the guarded 1,000/eight/10,000 comparison against 0.3.4. docs/benchmarks/0510-games-2026-12-08.json|V37,V39,V45,V120,I.goose,I.distribution
 T94|x|Restored Copy Link for conversation URLs and file references. The Windows regression test passed. The signed release workflow exercises the native menu and clipboard|V3,V4,V37,V45,I.links
 T95|x|Goose 1.63.0, latest compatible direct dependencies and GPT-6.3 Astra with High reasoning by default. Windows passed 881 Rust tests, 46 native cases and the guarded 1,000/eight/10,000 comparison against 0.3.4. macOS compiled. docs/benchmarks/0512-games-2026-12-14.json|V37,V39,V45,V121,I.goose,I.distribution
+T96|x|Goose 1.64.0 and seven direct crate upgrades. Verify manual Responses effort with and without explicit summaries. Games passed 881 Rust tests, 46 native cases and the guarded 1,000/eight/10,000 comparison against 0.3.4. macOS compiled. docs/benchmarks/0513-games-2026-12-21.json|V37,V39,V45,V117,I.goose,I.distribution
 
 [0.5.12 release verification](docs/benchmarks/0512-release-ci-2026-12-14.json) records the signed Windows x64 ZIP, 881 Rust tests, 46 native cases, the public download's Astra fixture, signature, timestamp, checksum and provenance. [CI 49335370166](https://github.com/allquixotic/fastrock/actions/runs/49335370166)
 

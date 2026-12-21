@@ -1,0 +1,525 @@
+{
+  "version": "0.5.13",
+  "result": "PASS",
+  "verified_at": "2026-12-21T07:46:19.584199+00:00",
+  "baseline_version": "0.3.4",
+  "baseline": {
+    "binary_sha256": "dd0b29630e62ade319575c48c7417013a356e79d3aff2ca350b5cae62526b7a9",
+    "seed_sha256": "ee8c135251d7f1841ac1232d21b4acb8c85efc266352b00941f3ad2051b14c84",
+    "host": "GAMES",
+    "os": "Windows-11-10.0.26100-SP0",
+    "backend": "external Goose 1.57.0",
+    "hard_cap_bytes": 32000000000,
+    "attempts": [
+      {
+        "divisor": 1,
+        "stored_conversations": 1000,
+        "history_messages": 10000,
+        "concurrent_streams": 8,
+        "phases": {
+          "seed": {
+            "cap_bytes": 621258752,
+            "peak_app_bytes": 107089920,
+            "peak_tree_commit_bytes": 102060032
+          },
+          "app": {
+            "cap_bytes": 692983808,
+            "peak_app_bytes": 195092480,
+            "peak_tree_commit_bytes": 229429248
+          }
+        },
+        "result": "PASS",
+        "peak_concurrent_streams": 8,
+        "history_open_observed_ms": 1529.7,
+        "switch_dispatch_ms": [
+          0.8,
+          1.2,
+          0.8,
+          0.9,
+          0.9
+        ],
+        "frame": {
+          "p50_ms": 6.813,
+          "p95_ms": 9.017,
+          "p99_ms": 11.065
+        },
+        "render": {
+          "p50_ms": 5.716,
+          "p95_ms": 6.776,
+          "p99_ms": 8.189
+        },
+        "event_loop": {
+          "p50_ms": 16.601,
+          "p95_ms": 25.974,
+          "p99_ms": 31.97
+        },
+        "history_export_messages": 10000,
+        "current_summaries_preserved": true
+      }
+    ],
+    "goose_sha256": "89d5849587586765fa335f664fac0a9ed0e466d0f3717dd609ca04ebdffa64e2"
+  },
+  "candidate": {
+    "binary_sha256": "946a280452a469e0eca213eecf99ff29da5f8d3efdfef476f2d52a9b46c5ac04",
+    "seed_sha256": "ee8c135251d7f1841ac1232d21b4acb8c85efc266352b00941f3ad2051b14c84",
+    "host": "GAMES",
+    "os": "Windows-11-10.0.26100-SP0",
+    "backend": "embedded Goose",
+    "hard_cap_bytes": 32000000000,
+    "attempts": [
+      {
+        "divisor": 1,
+        "stored_conversations": 1000,
+        "history_messages": 10000,
+        "concurrent_streams": 8,
+        "phases": {
+          "seed": {
+            "cap_bytes": 698267648,
+            "peak_app_bytes": 107020288,
+            "peak_tree_commit_bytes": 102047744
+          },
+          "app": {
+            "cap_bytes": 885450752,
+            "peak_app_bytes": 246063104,
+            "peak_tree_commit_bytes": 193597440
+          }
+        },
+        "result": "PASS",
+        "peak_concurrent_streams": 8,
+        "history_open_observed_ms": 201.5,
+        "switch_dispatch_ms": [
+          0.4,
+          0.3,
+          0.2,
+          0.3,
+          0.3
+        ],
+        "frame": {
+          "p50_ms": 4.202,
+          "p95_ms": 8.54,
+          "p99_ms": 9.418
+        },
+        "render": {
+          "p50_ms": 3.168,
+          "p95_ms": 7.498,
+          "p99_ms": 8.095
+        },
+        "event_loop": {
+          "p50_ms": 17.035,
+          "p95_ms": 18.185,
+          "p99_ms": 19.362
+        },
+        "history_export_messages": 10000,
+        "current_summaries_preserved": true,
+        "history_navigation": {
+          "first": {
+            "browsing": true,
+            "loading": false,
+            "start": 0,
+            "end": 100,
+            "total": 10000,
+            "activity": false,
+            "fetch_ms": 4.9742,
+            "rows": 100,
+            "bytes": 285990
+          },
+          "middle": {
+            "browsing": true,
+            "loading": false,
+            "start": 5000,
+            "end": 5100,
+            "total": 10000,
+            "activity": false,
+            "fetch_ms": 4.844099999999999,
+            "rows": 100,
+            "bytes": 292500
+          },
+          "last": {
+            "browsing": true,
+            "loading": false,
+            "start": 9900,
+            "end": 10000,
+            "total": 10000,
+            "activity": false,
+            "fetch_ms": 7.795,
+            "rows": 100,
+            "bytes": 292569
+          },
+          "middle_frame": {
+            "p50_ms": 3.998,
+            "p95_ms": 4.995,
+            "p99_ms": 6.6
+          }
+        }
+      }
+    ]
+  },
+  "astra": {
+    "result": "PASS",
+    "binary_sha256": "946a280452a469e0eca213eecf99ff29da5f8d3efdfef476f2d52a9b46c5ac04",
+    "peak_process_bytes": 141004800,
+    "converse_path": "/model/us.openai.gpt-6.3-astra/converse",
+    "responses": [
+      [
+        "gpt-6.3-astra",
+        "high"
+      ],
+      [
+        "us.openai.gpt-6.3-astra",
+        "high"
+      ],
+      [
+        "global.openai.gpt-6.3-astra",
+        "high"
+      ],
+      [
+        "us.openai.gpt-6.3-astra",
+        "xhigh"
+      ],
+      [
+        "openai.gpt-6.3-astra",
+        "high"
+      ]
+    ],
+    "saved_default_scoped": true,
+    "clear_restores_high": true
+  },
+  "native": {
+    "binary_sha256": "946a280452a469e0eca213eecf99ff29da5f8d3efdfef476f2d52a9b46c5ac04",
+    "result": "PASS",
+    "cases": [
+      {
+        "name": "rally",
+        "result": "PASS",
+        "error": null,
+        "seconds": 47.32,
+        "peak_tree_bytes": 160489472
+      },
+      {
+        "name": "goose",
+        "result": "PASS",
+        "error": null,
+        "seconds": 4.22,
+        "peak_tree_bytes": 159121408
+      },
+      {
+        "name": "vwork",
+        "result": "PASS",
+        "error": null,
+        "seconds": 31.49,
+        "peak_tree_bytes": 163811328
+      },
+      {
+        "name": "delegation",
+        "result": "PASS",
+        "error": null,
+        "seconds": 23.86,
+        "peak_tree_bytes": 164175872
+      },
+      {
+        "name": "schedules",
+        "result": "PASS",
+        "error": null,
+        "seconds": 63.56,
+        "peak_tree_bytes": 162668544
+      },
+      {
+        "name": "webhook",
+        "result": "PASS",
+        "error": null,
+        "seconds": 82.6,
+        "peak_tree_bytes": 161099776
+      },
+      {
+        "name": "provider-setup",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.64,
+        "peak_tree_bytes": 159711232
+      },
+      {
+        "name": "profiles",
+        "result": "PASS",
+        "error": null,
+        "seconds": 27.87,
+        "peak_tree_bytes": 160800768
+      },
+      {
+        "name": "foundry",
+        "result": "PASS",
+        "error": null,
+        "seconds": 5.82,
+        "peak_tree_bytes": 67231744
+      },
+      {
+        "name": "effort",
+        "result": "PASS",
+        "error": null,
+        "seconds": 18.05,
+        "peak_tree_bytes": 159371264
+      },
+      {
+        "name": "model-options",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.04,
+        "peak_tree_bytes": 159928320
+      },
+      {
+        "name": "astra",
+        "result": "PASS",
+        "error": null,
+        "seconds": 10.23,
+        "peak_tree_bytes": 159752192
+      },
+      {
+        "name": "capabilities",
+        "result": "PASS",
+        "error": null,
+        "seconds": 34.09,
+        "peak_tree_bytes": 159862784
+      },
+      {
+        "name": "recipes",
+        "result": "PASS",
+        "error": null,
+        "seconds": 38.5,
+        "peak_tree_bytes": 160030720
+      },
+      {
+        "name": "projects",
+        "result": "PASS",
+        "error": null,
+        "seconds": 10.43,
+        "peak_tree_bytes": 159395840
+      },
+      {
+        "name": "commands",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.64,
+        "peak_tree_bytes": 159449088
+      },
+      {
+        "name": "palette",
+        "result": "PASS",
+        "error": null,
+        "seconds": 12.63,
+        "peak_tree_bytes": 159801344
+      },
+      {
+        "name": "terminal",
+        "result": "PASS",
+        "error": null,
+        "seconds": 32.29,
+        "peak_tree_bytes": 160337920
+      },
+      {
+        "name": "checkpoints",
+        "result": "PASS",
+        "error": null,
+        "seconds": 30.88,
+        "peak_tree_bytes": 161525760
+      },
+      {
+        "name": "compaction",
+        "result": "PASS",
+        "error": null,
+        "seconds": 10.63,
+        "peak_tree_bytes": 162263040
+      },
+      {
+        "name": "sidebar",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.04,
+        "peak_tree_bytes": 159215616
+      },
+      {
+        "name": "organization",
+        "result": "PASS",
+        "error": null,
+        "seconds": 44.92,
+        "peak_tree_bytes": 161230848
+      },
+      {
+        "name": "sidebar-drag",
+        "result": "PASS",
+        "error": null,
+        "seconds": 33.08,
+        "peak_tree_bytes": 159936512
+      },
+      {
+        "name": "sidebar-policy",
+        "result": "PASS",
+        "error": null,
+        "seconds": 21.46,
+        "peak_tree_bytes": 159682560
+      },
+      {
+        "name": "titles",
+        "result": "PASS",
+        "error": null,
+        "seconds": 38.91,
+        "peak_tree_bytes": 159997952
+      },
+      {
+        "name": "queue",
+        "result": "PASS",
+        "error": null,
+        "seconds": 16.85,
+        "peak_tree_bytes": 159633408
+      },
+      {
+        "name": "mentions",
+        "result": "PASS",
+        "error": null,
+        "seconds": 20.66,
+        "peak_tree_bytes": 159211520
+      },
+      {
+        "name": "review",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.45,
+        "peak_tree_bytes": 161140736
+      },
+      {
+        "name": "shell",
+        "result": "PASS",
+        "error": null,
+        "seconds": 20.86,
+        "peak_tree_bytes": 160657408
+      },
+      {
+        "name": "console",
+        "result": "PASS",
+        "error": null,
+        "seconds": 5.82,
+        "peak_tree_bytes": 160022528
+      },
+      {
+        "name": "side",
+        "result": "PASS",
+        "error": null,
+        "seconds": 22.66,
+        "peak_tree_bytes": 161050624
+      },
+      {
+        "name": "window-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 33.09,
+        "peak_tree_bytes": 163295232
+      },
+      {
+        "name": "draft-history",
+        "result": "PASS",
+        "error": null,
+        "seconds": 11.43,
+        "peak_tree_bytes": 159559680
+      },
+      {
+        "name": "relaunch",
+        "result": "PASS",
+        "error": null,
+        "seconds": 24.47,
+        "peak_tree_bytes": 159883264
+      },
+      {
+        "name": "delete",
+        "result": "PASS",
+        "error": null,
+        "seconds": 43.12,
+        "peak_tree_bytes": 161337344
+      },
+      {
+        "name": "history",
+        "result": "PASS",
+        "error": null,
+        "seconds": 13.64,
+        "peak_tree_bytes": 162508800
+      },
+      {
+        "name": "history-startup",
+        "result": "PASS",
+        "error": null,
+        "seconds": 114.69,
+        "peak_tree_bytes": 162668544
+      },
+      {
+        "name": "selection",
+        "result": "PASS",
+        "error": null,
+        "seconds": 35.69,
+        "peak_tree_bytes": 160006144
+      },
+      {
+        "name": "copy-link",
+        "result": "PASS",
+        "error": null,
+        "seconds": 4.62,
+        "peak_tree_bytes": 100966400
+      },
+      {
+        "name": "accessibility",
+        "result": "PASS",
+        "error": null,
+        "seconds": 23.46,
+        "peak_tree_bytes": 165990400
+      },
+      {
+        "name": "context",
+        "result": "PASS",
+        "error": null,
+        "seconds": 8.43,
+        "peak_tree_bytes": 159866880
+      },
+      {
+        "name": "summary",
+        "result": "PASS",
+        "error": null,
+        "seconds": 35.3,
+        "peak_tree_bytes": 163270656
+      },
+      {
+        "name": "summary-priority",
+        "result": "PASS",
+        "error": null,
+        "seconds": 8.23,
+        "peak_tree_bytes": 159424512
+      },
+      {
+        "name": "memory",
+        "result": "PASS",
+        "error": null,
+        "seconds": 40.71,
+        "peak_tree_bytes": 161390592
+      },
+      {
+        "name": "queue-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 15.25,
+        "peak_tree_bytes": 161746944
+      },
+      {
+        "name": "process-recovery",
+        "result": "PASS",
+        "error": null,
+        "seconds": 18.05,
+        "peak_tree_bytes": 115224576
+      }
+    ]
+  },
+  "windows_rust_tests": {
+    "app": 834,
+    "workspace": 47
+  },
+  "windows_standalone_fixtures": [
+    "embedded_goose",
+    "store_startup"
+  ],
+  "inference": "Local fixtures only",
+  "macos": "Compile only"
+}

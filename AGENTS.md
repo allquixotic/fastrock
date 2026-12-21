@@ -137,3 +137,7 @@ For 0.5.11 the user waived further local checks and the games benchmark. Publish
 Goose and direct dependencies, plus GPT-6.3 Astra with High reasoning by
 default. Verify on games under memory guards and publish the signed Windows
 x64 ZIP through CI. Mac compile-only.
+
+2026-12-21: user authorizes stable Fastrock 0.5.13 with the latest released
+Goose and direct dependencies. Verify on games with memory guards, compile
+macOS for compatibility and publish the signed Windows x64 ZIP through CI.

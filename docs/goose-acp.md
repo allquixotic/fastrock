@@ -1,6 +1,6 @@
-# Embedded Goose in Fastrock 0.5.12
+# Embedded Goose in Fastrock 0.5.13
 
-Goose 1.63.0 is pinned at `b36eb94b2627949b741a07834646bb6b41717061`.
+Goose 1.64.0 is pinned at `360f14ee4502bc815f57a632632dd516c983e816`.
 Its source is unchanged. Fastrock calls the public `StateMachineServices`, `AcpConnection` and `serve`
 APIs on its own Tokio runtime, connected to the UI adapter by a bounded memory
 stream. There is no Goose process or HTTP/stdio hop to an external Goose service.
@@ -38,7 +38,7 @@ Fastrock permits `aws_bedrock`, `openai`, `anthropic`, and supported named
 profiles, including Microsoft Foundry. It checks creation,
 restoration and switching before dispatch because Goose's ACP provider factory
 does not cover every internal session path. Native provider choices follow the
-same scope. Goose 1.63.0 opens sessions saved in Chat mode in Approve mode,
+same scope. Goose 1.64.0 opens sessions saved in Chat mode in Approve mode,
 which asks before tool calls. Model and reasoning choices come from Goose, with manual Bedrock
 effort entry when the model has no usable choices. Rejected provider
 selections preserve existing settings and history. The default alias retains the
@@ -59,8 +59,10 @@ session configuration. AWS settings are shared across the embedded runtime.
 In **Model options → Thinking effort**, enter a value and select **Use effort**
 when Fastrock shows a text field. **Save effort default** remembers the applied
 value for new conversations on that exact provider and model ID. Named Bedrock
-Responses profiles send the exact value. Built-in Bedrock uses Goose's effort
-values and its model-specific request formatter. Goose 1.63.0 serializes
+Responses profiles send the exact value. For an unrecognized model ID, Goose
+1.64.0 preserves an explicit reasoning summary setting and leaves it unset
+otherwise. Built-in Bedrock uses Goose's effort values and its model-specific
+request formatter. Goose 1.64.0 serializes
 Converse effort for recognized Claude IDs. Its Converse formatter has no
 effort field for GPT profiles or opaque application inference profile IDs.
 

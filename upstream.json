@@ -23,5 +23,5 @@
     }
   ],
   "patches": [],
-  "note": "Unmodified support crates. Releases 0.171.0 through 0.177.4 require image =0.25.9, incompatible with Slint 1.19.1. Historical backend patches are not applied."
+  "note": "Unmodified support crates. Releases 0.171.0 through 0.179.0 require image =0.25.9, incompatible with Slint 1.19.1. Historical backend patches are not applied."
 }

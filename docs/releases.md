@@ -1,3 +1,13 @@
+# Fastrock 0.5.13 stable
+
+Fastrock embeds unmodified [Goose 1.64.0](https://github.com/aaif-goose/goose/releases/tag/v1.64.0). Post-tool hooks receive tool output and failure details. This release also improves Bedrock document naming and OpenAI reasoning requests.
+
+Seven direct crates were updated, bringing 60 of 61 direct registry dependencies to their latest stable releases as of December 21. The updates cover `libc`, `notify-rust`, `tokio`, `toml_edit`, `tracing`, `tracing-appender` and `tracing-subscriber`.
+
+Two compatibility constraints remain. Fastrock uses `git2` 0.21.0 because 0.22.0 requires a native Git library incompatible with vwork 0.4.2. The Codex support crates stay at 0.170.0 because newer releases through 0.179.0 pin `image` to 0.25.9, while Slint 1.19.1 requires at least 0.25.10. [Dependency versions and revisions](benchmarks/0513-dependencies-2026-12-21.json)
+
+On games, 881 Rust tests and all 46 native cases passed. The guarded comparison with 0.3.4 ran at full scale with 1,000 conversations, eight simultaneous streams and 10,000 history messages. macOS compiled for compatibility. [Windows verification](benchmarks/0513-games-2026-12-21.json)
+
 # Fastrock 0.5.12 stable
 
 [GPT-6.3 Astra](goose-acp.md#gpt-63-astra) appears in Model options and starts at **High** reasoning. Saved defaults take precedence for their exact provider and model ID. OpenAI and Bedrock Responses send the selected effort. Goose's built-in Bedrock Converse route omits effort for GPT models.
