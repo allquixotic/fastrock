@@ -8,6 +8,10 @@ Two compatibility constraints remain. Fastrock uses `git2` 0.21.0 because 0.22.0
 
 On games, 881 Rust tests and all 46 native cases passed. The guarded comparison with 0.3.4 ran at full scale with 1,000 conversations, eight simultaneous streams and 10,000 history messages. macOS compiled for compatibility. [Windows verification](benchmarks/0513-games-2026-12-21.json)
 
+[Download the signed Windows x64 ZIP](https://github.com/allquixotic/fastrock/releases/download/v0.5.13/fastrock-0.5.13-windows-x64.zip) · [Release workflow](https://github.com/allquixotic/fastrock/actions/runs/50754115653) · [Verification record](benchmarks/0513-release-ci-2026-12-21.json)
+
+CI passed all 46 native cases on the signed executable. The public ZIP matched the published SHA-256 and both GitHub provenance checks. Windows verified the downloaded executable’s publisher and timestamp. Its Astra fixture passed on games.
+
 # Fastrock 0.5.12 stable
 
 [GPT-6.3 Astra](goose-acp.md#gpt-63-astra) appears in Model options and starts at **High** reasoning. Saved defaults take precedence for their exact provider and model ID. OpenAI and Bedrock Responses send the selected effort. Goose's built-in Bedrock Converse route omits effort for GPT models.
